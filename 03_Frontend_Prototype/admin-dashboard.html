@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Store Operations Dashboard – Admin – Roots &amp; Leaves</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&amp;family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="admin">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="prototype-banner" role="note">PROTOTYPE – administrator screens are simulated. No changes are saved. All data is fictional.</div>
+  <div class="admin-layout">
+    <nav class="admin-sidebar" aria-label="Admin navigation">
+      <a class="brand" href="admin-dashboard.html">🌱 Roots &amp; Leaves<br><small>ADMIN PORTAL</small></a>
+      <a class="nav-item" href="admin-dashboard.html" aria-current="page">Dashboard</a>
+      <a class="nav-item" href="admin-products.html">Products &amp; Stock</a>
+      <a class="nav-item" href="admin-categories.html">Categories</a>
+      <a class="nav-item" href="admin-orders.html">Orders &amp; Status</a>
+      <a class="nav-item" href="index.html">View Public Shop</a>
+      <button class="btn btn-outline btn-small" id="admin-logout" type="button" style="margin-top:1rem">Log out</button>
+    </nav>
+    <main class="admin-main" id="main" tabindex="-1">
+      <div id="admin-denied" class="alert alert-error" role="alert" hidden><strong>Access denied.</strong> Administrator access only (FR06 – simulated). <a href="login.html">Log in as administrator</a>.</div>
+      <div id="admin-content">
+        <h1>Store Operations Dashboard</h1>
+        <div id="status" role="status" hidden></div>
+        <div class="grid grid-4" style="margin-bottom:1.5rem">
+          <div class="card metric"><span class="num">12</span>Active products</div>
+          <div class="card metric"><span class="num">4</span>Low-stock alerts (≤5)</div>
+          <div class="card metric"><span class="num">5</span>Pending orders (COD)</div>
+          <div class="card metric"><span class="num">21</span>Orders completed</div>
+        </div>
+        <h2>Low-stock products</h2>
+        <div class="table-wrap" style="margin-bottom:1.5rem"><table><thead><tr><th>Product</th><th>Stock</th><th>Action</th></tr></thead><tbody>
+          <tr><td>Tomato Seedling Pack (x4)</td><td>4 left</td><td><a class="btn btn-small" href="admin-products.html">Restock</a></td></tr>
+          <tr><td>Steel Pruning Shears</td><td>0 left</td><td><a class="btn btn-small" href="admin-products.html">Restock</a></td></tr>
+          <tr><td>Heavy Duty Hose 15m</td><td>2 left</td><td><a class="btn btn-small" href="admin-products.html">Restock</a></td></tr>
+          <tr><td>Orchid in Ceramic Pot</td><td>5 left</td><td><a class="btn btn-small" href="admin-products.html">Restock</a></td></tr>
+        </tbody></table></div>
+        <h2>Latest orders</h2>
+        <div class="table-wrap"><table><thead><tr><th>Order</th><th>Customer</th><th>Total</th><th>Status</th></tr></thead><tbody>
+          <tr><td>#RL-000123</td><td>Nimal Perera</td><td>LKR 4,750</td><td><span class="badge status-Pending">Pending</span></td></tr>
+          <tr><td>#RL-000122</td><td>Kamal Silva</td><td>LKR 2,750</td><td><span class="badge status-Processing">Processing</span></td></tr>
+          <tr><td>#RL-000089</td><td>Sunethra B.</td><td>LKR 1,500</td><td><span class="badge status-Delivered">Delivered</span></td></tr>
+        </tbody></table></div>
+      </div>
+    </main>
+  </div>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

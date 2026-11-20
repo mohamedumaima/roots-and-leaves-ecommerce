@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Register – Roots &amp; Leaves</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&amp;family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="register">
+  <div id="site-header"></div>
+  <main id="main" class="container" tabindex="-1">
+    <div class="card form-card">
+      <h1>Create your account</h1>
+      <div class="alert alert-info">Prototype: this form checks your input in the browser only. <strong>Nothing is saved or sent anywhere.</strong></div>
+      <div id="error-summary" class="alert alert-error" role="alert" hidden></div>
+      <div id="success" class="alert alert-success" role="status" tabindex="-1" hidden>✔ Demonstration only: all details are valid. In the final application this would create your customer account.</div>
+      <form id="register-form" novalidate>
+        <div class="form-group">
+          <label for="fullname">Full name <span class="req" aria-hidden="true">*</span></label>
+          <input id="fullname" name="fullname" type="text" placeholder="e.g. Kamal Perera" autocomplete="name" aria-describedby="fullname-error" required >
+          
+          <p class="field-error" id="fullname-error" role="alert" hidden></p>
+        </div>
+        <div class="form-group">
+          <label for="email">Email address <span class="req" aria-hidden="true">*</span></label>
+          <input id="email" name="email" type="email" placeholder="name@example.com" autocomplete="email" aria-describedby="email-error" required >
+          
+          <p class="field-error" id="email-error" role="alert" hidden></p>
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone number <span class="req" aria-hidden="true">*</span></label>
+          <input id="phone" name="phone" type="tel" placeholder="0771234567" autocomplete="tel" aria-describedby="phone-error phone-hint" required >
+          <p class="hint" id="phone-hint">10 digits starting with 0</p>
+          <p class="field-error" id="phone-error" role="alert" hidden></p>
+        </div>
+        <div class="form-group">
+          <label for="password">Password <span class="req" aria-hidden="true">*</span></label>
+          <div class="password-wrap">
+            <input id="password" name="password" type="password" autocomplete="new-password" aria-describedby="password-error password-rules" required>
+            <button class="btn btn-outline btn-small" type="button" id="toggle-pw" aria-pressed="false">Show</button>
+          </div>
+          <ul class="rules" id="password-rules" aria-label="Password rules">
+            <li data-rule="length"><span class="rule-icon">○</span> At least 8 characters</li>
+            <li data-rule="letter"><span class="rule-icon">○</span> At least one letter</li>
+            <li data-rule="number"><span class="rule-icon">○</span> At least one number</li>
+          </ul>
+          <p class="field-error" id="password-error" role="alert" hidden></p>
+        </div>
+        <div class="form-group">
+          <label for="confirm">Confirm password <span class="req" aria-hidden="true">*</span></label>
+          <input id="confirm" name="confirm" type="password" placeholder="" autocomplete="new-password" aria-describedby="confirm-error" required >
+          
+          <p class="field-error" id="confirm-error" role="alert" hidden></p>
+        </div>
+        <button class="btn" type="submit" style="width:100%">Create Customer Account</button>
+      </form>
+      <p>Already registered? <a href="login.html">Proceed to Login →</a></p>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/register.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Products & Stock – Admin – Roots &amp; Leaves</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&amp;family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="admin">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="prototype-banner" role="note">PROTOTYPE – administrator screens are simulated. No changes are saved. All data is fictional.</div>
+  <div class="admin-layout">
+    <nav class="admin-sidebar" aria-label="Admin navigation">
+      <a class="brand" href="admin-dashboard.html">🌱 Roots &amp; Leaves<br><small>ADMIN PORTAL</small></a>
+      <a class="nav-item" href="admin-dashboard.html">Dashboard</a>
+      <a class="nav-item" href="admin-products.html" aria-current="page">Products &amp; Stock</a>
+      <a class="nav-item" href="admin-categories.html">Categories</a>
+      <a class="nav-item" href="admin-orders.html">Orders &amp; Status</a>
+      <a class="nav-item" href="index.html">View Public Shop</a>
+      <button class="btn btn-outline btn-small" id="admin-logout" type="button" style="margin-top:1rem">Log out</button>
+    </nav>
+    <main class="admin-main" id="main" tabindex="-1">
+      <div id="admin-denied" class="alert alert-error" role="alert" hidden><strong>Access denied.</strong> Administrator access only (FR06 – simulated). <a href="login.html">Log in as administrator</a>.</div>
+      <div id="admin-content">
+        <h1>Products &amp; Stock</h1>
+        <div id="status" role="status" hidden></div>
+        <form id="prod-form" class="card" style="margin-bottom:1.5rem" novalidate>
+          <h2 style="margin-top:0">Add new product (Prototype simulation)</h2>
+          <div class="form-row">
+            <div class="form-group"><label for="p-name">Product name <span class="req">*</span></label><input id="p-name" type="text" placeholder="e.g. Neem Oil Spray 250ml"><p class="field-error" id="p-name-error" role="alert" hidden></p></div>
+            <div class="form-group"><label for="p-price">Price (LKR) <span class="req">*</span></label><input id="p-price" type="number" min="1" placeholder="e.g. 650"><p class="field-error" id="p-price-error" role="alert" hidden></p></div>
+          </div>
+          <button class="btn" type="submit">Add Product (Simulated)</button>
+        </form>
+        <p class="muted">Edit a stock figure and press Save. Invalid values (negative, decimal, empty) are rejected with a message. Ordered products use Set Inactive instead of Delete (BR10).</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody id="admin-products-body"></tbody>
+        </table></div>
+      </div>
+    </main>
+  </div>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

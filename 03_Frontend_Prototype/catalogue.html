@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Product Catalogue – Roots &amp; Leaves</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&amp;family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="catalogue">
+  <div id="site-header"></div>
+  <main id="main" class="container" tabindex="-1">
+    <div class="breadcrumb"><a href="index.html">Home</a> › Shop All Products</div>
+    <h1>Product Catalogue</h1>
+    <div id="status" role="status" hidden></div>
+    <div class="catalogue-layout">
+      <aside class="card filters" aria-label="Filter products">
+        <form id="filter-form">
+          <fieldset>
+            <legend>Category</legend>
+            <label><input type="radio" name="category" value="all" checked> All Categories (12)</label>
+            <label><input type="radio" name="category" value="indoor"> Indoor Plants (3)</label>
+            <label><input type="radio" name="category" value="seedlings"> Seedlings (2)</label>
+            <label><input type="radio" name="category" value="tools"> Gardening Tools (2)</label>
+            <label><input type="radio" name="category" value="watering"> Watering Kits (3)</label>
+            <label><input type="radio" name="category" value="fertilizers"> Fertilizers (2)</label>
+          </fieldset>
+          <fieldset>
+            <legend>Availability</legend>
+            <label><input type="checkbox" id="in-stock"> In stock only</label>
+          </fieldset>
+          <button class="btn btn-outline" type="button" id="clear-filters">Clear all filters</button>
+        </form>
+      </aside>
+      <section aria-label="Products">
+        <div class="toolbar"><p id="result-count" class="muted" role="status" aria-live="polite"></p></div>
+        <div id="no-results" class="card empty-state" hidden>
+          <div class="icon" aria-hidden="true">🔍</div>
+          <h2>No products found</h2>
+          <p>We could not find any products matching <strong id="no-results-term"></strong>. Check the spelling, try a different keyword or clear the filters.</p>
+          <button class="btn" type="button" id="clear-filters-2">Clear search and filters</button>
+        </div>
+        <div class="grid grid-3">
+        <article class="card product-card" data-product data-category="indoor" data-stock="12" data-name="Red Hybrid Rose Plant" data-desc="A healthy potted hybrid rose with deep red blooms. Suitable for patios and sunny windows.">
+          <div class="product-img" aria-hidden="true">🌹</div>
+          <span class="cat">Indoor Plants</span>
+          <h3><a href="product.html?id=1">Red Hybrid Rose Plant</a></h3>
+          <span class="price">LKR 850</span>
+          <span class="badge badge-in">In stock</span>
+          <button class="btn" type="button" data-add="1">+ Add to Cart</button>
+        </article>
+        <article class="card product-card" data-product data-category="indoor" data-stock="20" data-name="Money Plant in Clay Pot" data-desc="Easy-care climbing plant in a small clay pot. Ideal for beginners and shaded rooms.">
+          <div class="product-img" aria-hidden="true">🪴</div>
+          <span class="cat">Indoor Plants</span>
+          <h3><a href="product.html?id=2">Money Plant in Clay Pot</a></h3>
+          <span class="price">LKR 700</span>
+          <span class="badge badge-in">In stock</span>
+          <button class="btn" type="button" data-add="2">+ Add to Cart</button>
+        </article>
+        <article class="card product-card" data-product data-category="seedlings" data-stock="30" data-name="Green Chilli Pack (x5)" data-desc="Pack of five green chilli seedlings, ready to transplant into a garden bed or grow bag.">
+          <div class="product-img" aria-hidden="true">🌶️</div>
+          <span class="cat">Seedlings</span>
+          <h3><a href="product.html?id=3">Green Chilli Pack (x5)</a></h3>
+          <span class="price">LKR 300</span>
+          <span class="badge badge-in">In stock</span>
+          <button class="btn" type="button" data-add="3">+ Add to Cart</button>
+        </article>
+        <article class="card product-card" data-product data-category="seedlings" data-stock="4" data-name="Tomato Seedling Pack (x4)" data-desc="Four strong tomato seedlings. Stake the plants once they reach 30 cm.">
+          <div class="product-img" aria-hidden="true">🍅</div>
+          <span class="cat">Seedlings</span>
+          <h3><a href="product.html?id=4">Tomato Seedling Pack (x4)</a></h3>
+          <span class="price">LKR 350</span>
+          <span class="badge badge-low">Low stock (4 left)</span>
+          <button class="btn" type="button" data-add="4">+ Add to Cart</button>
+        </article>
+        <article class="card product-card" data-product data-category="tools" data-stock="0" data-name="Steel Pruning Shears" data-desc="Hardened steel pruning shears with a comfortable non-slip grip.">
+          <div class="product-img" aria-hidden="true">✂️</div>
+          <span class="cat">Gardening Tools</span>
+          <h3><a href="product.html?id=5">Steel Pruning Shears</a></h3>
+          <span class="price">LKR 1,650</span>
+          <span class="badge badge-out">Out of stock</span>
+          <button class="btn" type="button" disabled>Out of stock</button>
+        </article>
+        <article class="card product-card" data-product data-category="tools" data-stock="7" data-name="Steel Trowel &amp; Fork Set" data-desc="Two-piece hand trowel and fork set for planting and loosening soil.">
+          <div class="product-img" aria-hidden="true">🧰</div>
+          <span class="cat">Gardening Tools</span>
+          <h3><a href="product.html?id=6">Steel Trowel & Fork Set</a></h3>
+          <span class="price">LKR 1,200</span>
+          <span class="badge badge-in">In stock</span>
+          <button class="btn" type="button" data-add="6">+ Add to Cart</button>
+        </article>
+        <article class="card product-card" data-product data-category="watering" data-stock="2" data-name="Heavy Duty Hose 15m" data-desc="15 metre reinforced garden hose with brass connector.">
+          <div class="product-img" aria-hidden="true">🚿</div>
+          <span class="cat">Watering Kits</span>
+          <h3><a href="product.html?id=7">Heavy Duty Hose 15m</a></h3>
+          <span class="price">LKR 2,400</span>
+          <span class="badge badge-low">Low stock (2 left)</span>
+          <button class="btn" type="button" data-add="7">+ Add to Cart</button>
+        </article>
+        <article class="card product-card" data-product data-category="watering" data-stock="9" data-name="Copper Watering Can" data-desc="Two-litre copper-finish watering can with a long spout for indoor plants.">
+          <div class="product-img" aria-hidden="true">🪣</div>
+          <span class="cat">Watering Kits</span>
+          <h3><a href="product.html?id=8">Copper Watering Can</a></h3>
+          <span class="price">LKR 1,850</span>
+          <span class="badge badge-in">In stock</span>
+          <button class="btn" type="button" data-add="8">+ Add to Cart</button>
+        </article>
+        <article class="card product-card" data-product data-category="fertilizers" data-stock="25" data-name="Organic Compost 5kg" data-desc="Rich organic compost made from garden waste. Improves soil structure.">
+          <div class="product-img" aria-hidden="true">🌱</div>
+          <span class="cat">Fertilizers</span>
+          <h3><a href="product.html?id=9">Organic Compost 5kg</a></h3>
+          <span class="price">LKR 450</span>
+          <span class="badge badge-in">In stock</span>
+          <button class="btn" type="button" data-add="9">+ Add to Cart</button>
+        </article>
+        <article class="card product-card" data-product data-category="fertilizers" data-stock="15" data-name="Liquid Plant Food 500ml" data-desc="Balanced liquid feed for flowering and leafy plants.">
+          <div class="product-img" aria-hidden="true">🧴</div>
+          <span class="cat">Fertilizers</span>
+          <h3><a href="product.html?id=10">Liquid Plant Food 500ml</a></h3>
+          <span class="price">LKR 520</span>
+          <span class="badge badge-in">In stock</span>
+          <button class="btn" type="button" data-add="10">+ Add to Cart</button>
+        </article>
+        <article class="card product-card" data-product data-category="indoor" data-stock="5" data-name="Orchid in Ceramic Pot" data-desc="Flowering orchid in a decorative ceramic pot.">
+          <div class="product-img" aria-hidden="true">🌸</div>
+          <span class="cat">Indoor Plants</span>
+          <h3><a href="product.html?id=11">Orchid in Ceramic Pot</a></h3>
+          <span class="price">LKR 2,100</span>
+          <span class="badge badge-low">Low stock (5 left)</span>
+          <button class="btn" type="button" data-add="11">+ Add to Cart</button>
+        </article>
+        <article class="card product-card" data-product data-category="watering" data-stock="6" data-name="Drip Irrigation Kit" data-desc="Starter drip irrigation kit for up to 20 plants, with tubing and emitters.">
+          <div class="product-img" aria-hidden="true">💧</div>
+          <span class="cat">Watering Kits</span>
+          <h3><a href="product.html?id=12">Drip Irrigation Kit</a></h3>
+          <span class="price">LKR 3,200</span>
+          <span class="badge badge-in">In stock</span>
+          <button class="btn" type="button" data-add="12">+ Add to Cart</button>
+        </article>
+        </div>
+      </section>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/catalogue.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout – Roots &amp; Leaves</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&amp;family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="checkout">
+  <div id="site-header"></div>
+  <main id="main" class="container" tabindex="-1">
+    <h1>Checkout</h1>
+    <div id="checkout-gate" class="alert alert-warning" hidden>You need to be logged in to place an order. <a href="login.html">Log in</a> or <a href="register.html">register</a> first – your cart will be kept.</div>
+    <div class="alert alert-info">Prototype: placing an order here is simulated. No order is saved.</div>
+    <form id="checkout-form" novalidate>
+      <div class="two-col">
+        <section class="card">
+          <h2>Delivery details</h2>
+          <div class="form-group"><label for="co-name">Recipient name <span class="req" aria-hidden="true">*</span></label><input id="co-name" type="text"  data-required="Please enter the recipient name" aria-describedby="co-name-error"><p class="field-error" id="co-name-error" role="alert" hidden></p></div>
+          <div class="form-group"><label for="co-phone">Phone number <span class="req" aria-hidden="true">*</span></label><input id="co-phone" type="tel"  data-required="Please enter a phone number" aria-describedby="co-phone-error"><p class="field-error" id="co-phone-error" role="alert" hidden></p></div>
+          <div class="form-group"><label for="co-address">Delivery address <span class="req" aria-hidden="true">*</span></label><input id="co-address" type="text"  data-required="Please enter the delivery address" aria-describedby="co-address-error"><p class="field-error" id="co-address-error" role="alert" hidden></p></div>
+          <div class="form-group"><label for="co-city">City <span class="req" aria-hidden="true">*</span></label><input id="co-city" type="text"  data-required="Please enter the city" aria-describedby="co-city-error"><p class="field-error" id="co-city-error" role="alert" hidden></p></div>
+          <div class="form-group"><label for="co-notes">Delivery notes (optional)</label><textarea id="co-notes" rows="2"></textarea><p class="field-error" id="co-notes-error" role="alert" hidden></p></div>
+          <div class="card-surface"><strong>Payment method:</strong> Cash on Delivery (COD) only. Please keep the exact amount ready.</div>
+        </section>
+        <aside class="card-surface">
+          <h2>Order summary</h2>
+          <div class="summary-row"><span>Subtotal</span><span id="co-sub"></span></div>
+          <div class="summary-row"><span>Delivery (flat)</span><span id="co-fee"></span></div>
+          <div class="summary-row summary-total"><span>Grand total</span><span id="co-total"></span></div>
+          <button class="btn" type="submit" id="co-btn" style="width:100%;margin-top:1rem">Confirm &amp; Place Order</button>
+        </aside>
+      </div>
+    </form>
+  </main>
+  <div id="site-footer"></div>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

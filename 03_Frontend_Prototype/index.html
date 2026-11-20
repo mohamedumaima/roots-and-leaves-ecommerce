@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home – Roots &amp; Leaves</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&amp;family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="home">
+  <div id="site-header"></div>
+  <main id="main" class="container" tabindex="-1">
+    <section class="hero">
+      <h1>Grow Your Garden with Roots &amp; Leaves</h1>
+      <p>Plants, seedlings, tools and watering equipment delivered islandwide. Pay by cash on delivery.</p>
+      <a class="btn" href="catalogue.html">Shop Plant Catalogue</a>
+    </section>
+    <div id="status" role="status" hidden></div>
+    <h2>Shop by category</h2>
+    <div class="grid grid-5" style="margin-bottom:2rem">
+      <a class="cat-card" href="catalogue.html?category=indoor"><span class="icon" aria-hidden="true">🪴</span>Indoor Plants</a>
+      <a class="cat-card" href="catalogue.html?category=seedlings"><span class="icon" aria-hidden="true">🌱</span>Seedlings</a>
+      <a class="cat-card" href="catalogue.html?category=tools"><span class="icon" aria-hidden="true">🧰</span>Gardening Tools</a>
+      <a class="cat-card" href="catalogue.html?category=watering"><span class="icon" aria-hidden="true">🚿</span>Watering Kits</a>
+      <a class="cat-card" href="catalogue.html?category=fertilizers"><span class="icon" aria-hidden="true">🧴</span>Fertilizers</a>
+    </div>
+    <h2>Featured products</h2>
+    <div class="grid grid-4" id="featured"></div>
+  </main>
+  <div id="site-footer"></div>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

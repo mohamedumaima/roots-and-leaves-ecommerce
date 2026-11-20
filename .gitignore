@@ -1,0 +1,22 @@
+# Keep documentation, design assets, assignment briefs, planning guides, and test evidence LOCAL ONLY (not pushed to GitHub)
+01_Documentation/
+02_Design_Assets/
+07_Testing_and_Evidence/
+06_Database/ER_Diagram.svg
+06_Database/ER_Diagram.png
+*.docx
+DECISIONS.md
+PROGRESS.md
+START_HERE_STEP_BY_STEP_GUIDE.md
+VIDEO_AND_REPORT_GUIDE.md
+.vscode/
+
+# Temporary Word lock files & OS metadata
+~$*
+*.tmp
+Thumbs.db
+.DS_Store
+
+# Never commit real production hosting credentials
+05_Backend_Application/includes/config.production.php
+.env

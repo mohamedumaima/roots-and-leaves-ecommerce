@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Register (Tailwind) – Roots &amp; Leaves</title>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&amp;family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet">
+  <!-- Tailwind Play CDN used for zero-build static prototype comparison. Same design tokens as css/styles.css -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: {
+      colors: { primary: "#2F5D3A", forest: "#1B3821", earth: "#6B4F35", cream: "#FAF7F0", leaf: "#E8F1E4", sun: "#F2B134", danger: "#B3261E", good: "#1E7B3C" },
+      fontFamily: { heading: ["Poppins", "sans-serif"], body: ["Open Sans", "sans-serif"] } } } };
+  </script>
+</head>
+<body data-page="register" class="font-body bg-cream text-slate-900 leading-normal">
+  <div class="bg-sun text-center text-sm font-semibold py-1 text-neutral-900" role="note">PROTOTYPE – Tailwind version. Nothing is saved. All data is fictional.</div>
+  <header class="bg-primary text-white">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center gap-4">
+      <a href="../03_Frontend_Prototype/index.html" class="font-heading font-bold text-xl mr-auto">🌱 Roots <span class="text-sun">&amp;</span> Leaves</a>
+      <form class="flex flex-1 basis-72 max-w-md max-sm:order-last max-sm:basis-full max-sm:max-w-none" role="search" action="catalogue.html" method="get">
+        <label class="sr-only" for="hdr-q">Search products</label>
+        <input id="hdr-q" name="q" type="search" placeholder="Search plants, seedlings, tools..." class="flex-1 min-w-0 px-3 py-2 rounded-l-lg text-neutral-900">
+        <button type="submit" class="bg-sun text-neutral-900 font-bold px-4 rounded-r-lg">Go</button>
+      </form>
+      <nav class="flex gap-4 font-semibold" aria-label="Main navigation">
+        <a href="catalogue.html" class="hover:underline">Shop All</a><a href="register.html" class="hover:underline">Register</a>
+        <a href="../03_Frontend_Prototype/login.html" class="hover:underline">Login</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="max-w-6xl mx-auto px-4 pt-6 pb-10 min-h-[60vh]">
+    <div class="max-w-lg mx-auto bg-white border border-green-200 rounded-lg shadow p-4">
+      <h1 class="font-heading text-3xl text-forest mb-2">Create your account</h1>
+      <div class="p-3 mb-4 rounded-lg border-l-8 border-blue-900 bg-blue-50 text-blue-950">Prototype: this form checks your input in the browser only. <strong>Nothing is saved or sent anywhere.</strong></div>
+      <div id="error-summary" class="p-3 mb-4 rounded-lg border-l-8 border-danger bg-red-50 text-red-950" role="alert" hidden></div>
+      <div id="success" class="p-3 mb-4 rounded-lg border-l-8 border-good bg-green-50 text-green-950" role="status" tabindex="-1" hidden>✔ Demonstration only: all details are valid. In the final application this would create your customer account.</div>
+      <form id="register-form" novalidate>
+        <div class="mb-4">
+          <label for="fullname" class="block font-semibold mb-1">Full name <span class="text-danger" aria-hidden="true">*</span></label>
+          <input id="fullname" name="fullname" type="text" placeholder="e.g. Kamal Perera" autocomplete="name" aria-describedby="fullname-error" required class="w-full px-3 py-2 bg-white border-2 border-slate-500 rounded-lg text-slate-900 aria-[invalid=true]:border-danger aria-[invalid=true]:bg-red-50 data-[valid=true]:border-good focus-visible:outline focus-visible:outline-4 focus-visible:outline-sun">
+          
+          <p class="text-sm font-semibold text-danger mt-1" id="fullname-error" role="alert" hidden></p>
+        </div>
+        <div class="mb-4">
+          <label for="email" class="block font-semibold mb-1">Email address <span class="text-danger" aria-hidden="true">*</span></label>
+          <input id="email" name="email" type="email" placeholder="name@example.com" autocomplete="email" aria-describedby="email-error" required class="w-full px-3 py-2 bg-white border-2 border-slate-500 rounded-lg text-slate-900 aria-[invalid=true]:border-danger aria-[invalid=true]:bg-red-50 data-[valid=true]:border-good focus-visible:outline focus-visible:outline-4 focus-visible:outline-sun">
+          
+          <p class="text-sm font-semibold text-danger mt-1" id="email-error" role="alert" hidden></p>
+        </div>
+        <div class="mb-4">
+          <label for="phone" class="block font-semibold mb-1">Phone number <span class="text-danger" aria-hidden="true">*</span></label>
+          <input id="phone" name="phone" type="tel" placeholder="0771234567" autocomplete="tel" aria-describedby="phone-error phone-hint" required class="w-full px-3 py-2 bg-white border-2 border-slate-500 rounded-lg text-slate-900 aria-[invalid=true]:border-danger aria-[invalid=true]:bg-red-50 data-[valid=true]:border-good focus-visible:outline focus-visible:outline-4 focus-visible:outline-sun">
+          <p class="text-sm text-slate-600 mt-1" id="phone-hint">10 digits starting with 0</p>
+          <p class="text-sm font-semibold text-danger mt-1" id="phone-error" role="alert" hidden></p>
+        </div>
+        <div class="mb-4">
+          <label for="password" class="block font-semibold mb-1">Password <span class="text-danger" aria-hidden="true">*</span></label>
+          <div class="flex gap-2">
+            <input id="password" name="password" type="password" autocomplete="new-password" aria-describedby="password-error password-rules" required class="w-full px-3 py-2 bg-white border-2 border-slate-500 rounded-lg text-slate-900 aria-[invalid=true]:border-danger aria-[invalid=true]:bg-red-50 data-[valid=true]:border-good focus-visible:outline focus-visible:outline-4 focus-visible:outline-sun">
+            <button type="button" id="toggle-pw" aria-pressed="false" class="whitespace-nowrap px-3 py-1 text-sm font-bold bg-white text-primary border-2 border-primary rounded-lg hover:bg-leaf">Show</button>
+          </div>
+          <ul id="password-rules" aria-label="Password rules" class="mt-2 list-none p-0">
+            <li data-rule="length" class="text-sm text-slate-600 data-[state=ok]:text-good data-[state=bad]:text-danger"><span class="rule-icon">○</span> At least 8 characters</li>
+            <li data-rule="letter" class="text-sm text-slate-600 data-[state=ok]:text-good data-[state=bad]:text-danger"><span class="rule-icon">○</span> At least one letter</li>
+            <li data-rule="number" class="text-sm text-slate-600 data-[state=ok]:text-good data-[state=bad]:text-danger"><span class="rule-icon">○</span> At least one number</li>
+          </ul>
+          <p class="text-sm font-semibold text-danger mt-1" id="password-error" role="alert" hidden></p>
+        </div>
+        <div class="mb-4">
+          <label for="confirm" class="block font-semibold mb-1">Confirm password <span class="text-danger" aria-hidden="true">*</span></label>
+          <input id="confirm" name="confirm" type="password" placeholder="" autocomplete="new-password" aria-describedby="confirm-error" required class="w-full px-3 py-2 bg-white border-2 border-slate-500 rounded-lg text-slate-900 aria-[invalid=true]:border-danger aria-[invalid=true]:bg-red-50 data-[valid=true]:border-good focus-visible:outline focus-visible:outline-4 focus-visible:outline-sun">
+          
+          <p class="text-sm font-semibold text-danger mt-1" id="confirm-error" role="alert" hidden></p>
+        </div>
+        <button type="submit" class="w-full bg-primary text-white font-bold py-2 rounded-lg border-2 border-primary hover:bg-forest">Create Customer Account</button>
+      </form>
+      <p class="mt-4">Already registered? <a class="text-primary underline" href="../03_Frontend_Prototype/login.html">Proceed to Login →</a></p>
+    </div>
+  </main>
+  <footer class="bg-forest text-green-50 text-sm text-center py-6 px-4 mt-10">
+    <p><strong>Roots &amp; Leaves Nursery &amp; Agro Equipment</strong> | Cash on Delivery islandwide (flat LKR 350)</p>
+    <p>Demo e-commerce prototype for HND Unit 09 – all products and customers are fictional.</p>
+  </footer>
+  <script src="js/register.js"></script>
+</body>
+</html>

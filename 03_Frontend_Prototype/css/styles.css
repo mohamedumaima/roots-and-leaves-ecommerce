@@ -1,0 +1,176 @@
+/* styles.css - Roots & Leaves "Fresh Garden" design system (DECISIONS.md D-07)
+   Sections: 1 Tokens | 2 Base | 3 Layout | 4 Header/Footer | 5 Components | 6 Forms | 7 Catalogue | 8 Cart/Tables | 9 Admin | 10 Responsive */
+
+/* 1. Design tokens ------------------------------------------------------- */
+:root {
+  --primary: #2F5D3A;
+  --primary-dark: #1B3821;
+  --secondary: #6B4F35;
+  --bg: #FAF7F0;
+  --surface: #E8F1E4;
+  --accent: #F2B134;
+  --error: #B3261E;
+  --success: #1E7B3C;
+  --text: #1F2A22;
+  --muted: #55605A;
+  --border: #C9D6C5;
+  --radius: 8px;
+  --shadow: 0 2px 6px rgba(27, 56, 33, .12);
+}
+
+/* 2. Base ---------------------------------------------------------------- */
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; font-family: "Open Sans", Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+h1, h2, h3 { font-family: "Poppins", "Open Sans", Arial, sans-serif; color: var(--primary-dark); line-height: 1.25; margin: 0 0 .5rem; }
+h1 { font-size: 1.9rem; } h2 { font-size: 1.4rem; } h3 { font-size: 1.1rem; }
+a { color: var(--primary); }
+img { max-width: 100%; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.skip-link { position: absolute; left: -999px; top: 0; background: var(--accent); color: #000; padding: .5rem 1rem; z-index: 100; }
+.skip-link:focus { left: 0; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.muted { color: var(--muted); }
+
+/* 3. Layout -------------------------------------------------------------- */
+.container { max-width: 1180px; margin: 0 auto; padding: 0 1rem; }
+main.container { padding-top: 1.5rem; padding-bottom: 2.5rem; min-height: 60vh; }
+.grid { display: grid; gap: 1.25rem; }
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-5 { grid-template-columns: repeat(5, 1fr); }
+.two-col { display: grid; grid-template-columns: 1fr 340px; gap: 1.5rem; align-items: start; }
+.breadcrumb { font-size: .9rem; color: var(--muted); margin-bottom: 1rem; }
+
+/* 4. Header and footer ---------------------------------------------------- */
+.prototype-banner { background: var(--accent); color: #1a1a1a; text-align: center; font-size: .85rem; font-weight: 600; padding: .35rem .5rem; }
+.site-header { background: var(--primary); color: #fff; }
+.header-top { display: flex; align-items: center; gap: 1rem; padding: .75rem 1rem; flex-wrap: wrap; }
+.logo { font-family: "Poppins", sans-serif; font-weight: 700; font-size: 1.35rem; color: #fff; text-decoration: none; margin-right: auto; }
+.logo span { color: var(--accent); }
+.search-form { display: flex; flex: 1 1 280px; max-width: 420px; }
+.search-form input { flex: 1; padding: .55rem .75rem; border: 0; border-radius: var(--radius) 0 0 var(--radius); font: inherit; min-width: 0; }
+.search-form button { border: 0; background: var(--accent); color: #1a1a1a; font-weight: 700; padding: 0 1rem; border-radius: 0 var(--radius) var(--radius) 0; cursor: pointer; }
+.user-links { display: flex; gap: .9rem; align-items: center; flex-wrap: wrap; }
+.user-links a, .user-links button.link-btn { color: #fff; text-decoration: none; font-weight: 600; background: none; border: 0; font: inherit; font-weight: 600; cursor: pointer; padding: 0; }
+.user-links a:hover, .user-links button.link-btn:hover { text-decoration: underline; }
+.nav-bar { background: var(--primary-dark); }
+.nav-bar ul { list-style: none; margin: 0; padding: 0 1rem; display: flex; gap: .25rem; flex-wrap: wrap; }
+.nav-bar a { display: block; color: #fff; text-decoration: none; padding: .6rem .9rem; }
+.nav-bar a:hover, .nav-bar a[aria-current="page"] { background: var(--primary); border-bottom: 3px solid var(--accent); }
+.menu-toggle { display: none; background: none; border: 2px solid #fff; color: #fff; border-radius: var(--radius); padding: .4rem .7rem; font-size: 1.1rem; cursor: pointer; }
+.site-footer { background: var(--primary-dark); color: #e9efe6; padding: 1.5rem 1rem; font-size: .9rem; text-align: center; }
+.site-footer p { margin: .25rem 0; }
+
+/* 5. Components ------------------------------------------------------------ */
+.btn { display: inline-block; background: var(--primary); color: #fff; border: 2px solid var(--primary); border-radius: var(--radius); padding: .6rem 1.1rem; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; text-align: center; }
+.btn:hover { background: var(--primary-dark); border-color: var(--primary-dark); }
+.btn-secondary { background: var(--secondary); border-color: var(--secondary); }
+.btn-outline { background: #fff; color: var(--primary); }
+.btn-outline:hover { background: var(--surface); color: var(--primary-dark); }
+.btn-danger { background: var(--error); border-color: var(--error); }
+.btn-small { padding: .3rem .7rem; font-size: .9rem; }
+.btn[disabled] { background: #9aa59d; border-color: #9aa59d; cursor: not-allowed; }
+.card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1rem; }
+.card-surface { background: var(--surface); border-radius: var(--radius); padding: 1rem; }
+.badge { display: inline-block; font-size: .8rem; font-weight: 700; padding: .15rem .6rem; border-radius: 99px; }
+.badge-in { background: #d7efdd; color: #14522a; }
+.badge-low { background: var(--accent); color: #1a1a1a; }
+.badge-out { background: #f6d6d3; color: #7d1a14; }
+.status-Pending { background: var(--accent); color: #1a1a1a; }
+.status-Processing { background: #cfe3f5; color: #17406b; }
+.status-Dispatched { background: #e4d8f3; color: #43276b; }
+.status-Delivered { background: #d7efdd; color: #14522a; }
+.status-Cancelled { background: #f6d6d3; color: #7d1a14; }
+.alert { padding: .8rem 1rem; border-radius: var(--radius); border-left: 6px solid; margin-bottom: 1rem; }
+.alert-info { background: #e3eef8; border-color: #17406b; color: #12304f; }
+.alert-success { background: #dff3e5; border-color: var(--success); color: #134d27; }
+.alert-error { background: #fbe4e2; border-color: var(--error); color: #6e1510; }
+.alert-warning { background: #fff2d1; border-color: #a06a00; color: #5c3d00; }
+.hero { background: var(--primary); color: #fff; border-radius: var(--radius); padding: 2.5rem 2rem; margin-bottom: 1.5rem; }
+.hero h1 { color: #fff; font-size: 2.2rem; }
+.hero .btn { background: var(--accent); border-color: var(--accent); color: #1a1a1a; }
+.cat-card { text-align: center; text-decoration: none; color: var(--text); background: var(--surface); border-radius: var(--radius); padding: 1rem .5rem; font-weight: 600; border: 2px solid transparent; }
+.cat-card:hover { border-color: var(--primary); }
+.cat-card .icon { display: block; font-size: 2rem; }
+
+/* 6. Forms ------------------------------------------------------------------ */
+.form-card { max-width: 520px; margin: 0 auto; }
+.form-group { margin-bottom: 1rem; }
+label { display: block; font-weight: 600; margin-bottom: .25rem; }
+.req { color: var(--error); }
+input[type="text"], input[type="email"], input[type="tel"], input[type="password"], input[type="number"], select, textarea {
+  width: 100%; padding: .6rem .75rem; border: 2px solid #8a9a8e; border-radius: var(--radius); font: inherit; background: #fff; color: var(--text); }
+input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--error); background: #fff6f5; }
+input[data-valid="true"] { border-color: var(--success); }
+.hint { font-size: .85rem; color: var(--muted); margin-top: .25rem; }
+.field-error { color: var(--error); font-size: .88rem; font-weight: 600; margin-top: .25rem; }
+.password-wrap { display: flex; gap: .5rem; }
+.password-wrap button { white-space: nowrap; }
+.rules { list-style: none; padding: 0; margin: .4rem 0 0; font-size: .85rem; }
+.rules li { color: var(--muted); }
+.rules li[data-state="ok"] { color: var(--success); }
+.rules li[data-state="bad"] { color: var(--error); }
+#error-summary { margin-bottom: 1rem; }
+
+/* 7. Catalogue ---------------------------------------------------------------- */
+.catalogue-layout { display: grid; grid-template-columns: 250px 1fr; gap: 1.5rem; align-items: start; }
+.filters fieldset { border: 0; padding: 0; margin: 0 0 1rem; }
+.filters legend { font-weight: 700; margin-bottom: .4rem; }
+.filters label { font-weight: 400; display: flex; gap: .5rem; align-items: center; }
+.product-card { display: flex; flex-direction: column; gap: .35rem; }
+.product-img { background: var(--surface); border-radius: var(--radius); height: 130px; display: flex; align-items: center; justify-content: center; font-size: 3.5rem; }
+.product-card .cat { font-size: .75rem; font-weight: 700; text-transform: uppercase; color: var(--secondary); }
+.product-card h3 a { text-decoration: none; color: var(--primary-dark); }
+.price { font-weight: 700; font-size: 1.1rem; }
+.product-card .btn { margin-top: auto; }
+.toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+.empty-state { text-align: center; padding: 2.5rem 1rem; }
+.empty-state .icon { font-size: 3rem; }
+.details-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+.details-img { background: var(--surface); border-radius: var(--radius); font-size: 8rem; display: flex; align-items: center; justify-content: center; min-height: 320px; }
+.qty { display: inline-flex; align-items: center; gap: .4rem; }
+.qty button { width: 2.4rem; height: 2.4rem; border: 2px solid var(--primary); background: #fff; border-radius: var(--radius); font-size: 1.2rem; cursor: pointer; }
+.qty input { width: 4rem; text-align: center; }
+
+/* 8. Cart and tables ------------------------------------------------------------ */
+table { width: 100%; border-collapse: collapse; background: #fff; }
+th, td { padding: .65rem .75rem; text-align: left; border-bottom: 1px solid var(--border); vertical-align: middle; }
+th { background: var(--surface); font-family: "Poppins", sans-serif; font-size: .9rem; }
+.table-wrap { overflow-x: auto; border-radius: var(--radius); border: 1px solid var(--border); }
+.summary-row { display: flex; justify-content: space-between; padding: .35rem 0; }
+.summary-total { border-top: 2px solid var(--primary); font-weight: 700; font-size: 1.15rem; margin-top: .5rem; padding-top: .6rem; }
+.confirm-box { text-align: center; max-width: 620px; margin: 0 auto; }
+.confirm-box .tick { font-size: 3.5rem; color: var(--success); }
+
+/* 9. Admin ----------------------------------------------------------------------- */
+.admin-layout { display: grid; grid-template-columns: 230px 1fr; min-height: 70vh; }
+.admin-sidebar { background: var(--primary-dark); color: #fff; padding: 1rem; }
+.admin-sidebar .brand { font-family: "Poppins", sans-serif; font-weight: 700; font-size: 1.1rem; margin-bottom: 1.2rem; display: block; color: #fff; text-decoration: none; }
+.admin-sidebar a.nav-item { display: block; color: #fff; text-decoration: none; padding: .55rem .75rem; border-radius: var(--radius); margin-bottom: .2rem; }
+.admin-sidebar a.nav-item:hover, .admin-sidebar a.nav-item[aria-current="page"] { background: var(--primary); }
+.admin-main { padding: 1.5rem; }
+.metric { text-align: center; }
+.metric .num { font-family: "Poppins", sans-serif; font-size: 2rem; font-weight: 700; color: var(--primary); display: block; }
+.inline-input { width: 5.5rem !important; padding: .3rem .5rem !important; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+/* 10. Responsive ----------------------------------------------------------------- */
+@media (max-width: 900px) {
+  .grid-4, .grid-3 { grid-template-columns: repeat(2, 1fr); }
+  .grid-5 { grid-template-columns: repeat(3, 1fr); }
+  .two-col, .catalogue-layout, .details-layout, .admin-layout { grid-template-columns: 1fr; }
+  .admin-sidebar { display: flex; flex-wrap: wrap; gap: .25rem; align-items: center; }
+  .admin-sidebar .brand { width: 100%; margin-bottom: .4rem; }
+}
+@media (max-width: 600px) {
+  h1 { font-size: 1.5rem; }
+  .grid-4, .grid-3, .grid-5, .form-row { grid-template-columns: 1fr; }
+  .menu-toggle { display: inline-block; }
+  .nav-bar ul { display: none; flex-direction: column; }
+  .nav-bar ul.open { display: flex; }
+  .search-form { max-width: none; order: 5; flex-basis: 100%; }
+  .hero { padding: 1.5rem 1rem; } .hero h1 { font-size: 1.6rem; }
+  .btn { padding: .75rem 1rem; } /* larger touch targets */
+  th, td { padding: .5rem; font-size: .9rem; }
+}

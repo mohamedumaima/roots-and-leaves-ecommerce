@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Product Catalogue (Tailwind) – Roots &amp; Leaves</title>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&amp;family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet">
+  <!-- Tailwind Play CDN used for zero-build static prototype comparison. Same design tokens as css/styles.css -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: {
+      colors: { primary: "#2F5D3A", forest: "#1B3821", earth: "#6B4F35", cream: "#FAF7F0", leaf: "#E8F1E4", sun: "#F2B134", danger: "#B3261E", good: "#1E7B3C" },
+      fontFamily: { heading: ["Poppins", "sans-serif"], body: ["Open Sans", "sans-serif"] } } } };
+  </script>
+</head>
+<body data-page="catalogue" class="font-body bg-cream text-slate-900 leading-normal">
+  <div class="bg-sun text-center text-sm font-semibold py-1 text-neutral-900" role="note">PROTOTYPE – Tailwind version. Nothing is saved. All data is fictional.</div>
+  <header class="bg-primary text-white">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center gap-4">
+      <a href="../03_Frontend_Prototype/index.html" class="font-heading font-bold text-xl mr-auto">🌱 Roots <span class="text-sun">&amp;</span> Leaves</a>
+      <form class="flex flex-1 basis-72 max-w-md max-sm:order-last max-sm:basis-full max-sm:max-w-none" role="search" action="catalogue.html" method="get">
+        <label class="sr-only" for="hdr-q">Search products</label>
+        <input id="hdr-q" name="q" type="search" placeholder="Search plants, seedlings, tools..." class="flex-1 min-w-0 px-3 py-2 rounded-l-lg text-neutral-900">
+        <button type="submit" class="bg-sun text-neutral-900 font-bold px-4 rounded-r-lg">Go</button>
+      </form>
+      <nav class="flex gap-4 font-semibold" aria-label="Main navigation">
+        <a href="catalogue.html" class="hover:underline">Shop All</a><a href="register.html" class="hover:underline">Register</a>
+        <a href="../03_Frontend_Prototype/login.html" class="hover:underline">Login</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="max-w-6xl mx-auto px-4 pt-6 pb-10 min-h-[60vh]">
+    <div class="text-sm text-slate-600 mb-4"><a href="../03_Frontend_Prototype/index.html" class="text-primary underline">Home</a> › Shop All Products</div>
+    <h1 class="font-heading text-3xl text-forest mb-2">Product Catalogue</h1>
+    <div id="status" role="status" class="p-3 mb-4 rounded-lg border-l-8 border-good bg-green-50 text-green-950" hidden></div>
+    <div class="grid gap-6 md:grid-cols-[250px_1fr] items-start">
+      <aside class="bg-white border border-green-200 rounded-lg shadow p-4" aria-label="Filter products">
+        <form id="filter-form">
+          <fieldset class="mb-4">
+            <legend class="font-bold mb-1">Category</legend>
+            <label class="flex gap-2 items-center"><input type="radio" name="category" value="all" checked> All Categories (12)</label>
+            <label class="flex gap-2 items-center"><input type="radio" name="category" value="indoor"> Indoor Plants (3)</label>
+            <label class="flex gap-2 items-center"><input type="radio" name="category" value="seedlings"> Seedlings (2)</label>
+            <label class="flex gap-2 items-center"><input type="radio" name="category" value="tools"> Gardening Tools (2)</label>
+            <label class="flex gap-2 items-center"><input type="radio" name="category" value="watering"> Watering Kits (3)</label>
+            <label class="flex gap-2 items-center"><input type="radio" name="category" value="fertilizers"> Fertilizers (2)</label>
+          </fieldset>
+          <fieldset class="mb-4">
+            <legend class="font-bold mb-1">Availability</legend>
+            <label class="flex gap-2 items-center"><input type="checkbox" id="in-stock"> In stock only</label>
+          </fieldset>
+          <button type="button" id="clear-filters" class="bg-white text-primary font-bold py-2 px-4 rounded-lg border-2 border-primary hover:bg-leaf">Clear all filters</button>
+        </form>
+      </aside>
+      <section aria-label="Products">
+        <p id="result-count" class="text-slate-600 mb-4" role="status" aria-live="polite"></p>
+        <div id="no-results" class="bg-white border border-green-200 rounded-lg shadow text-center py-10 px-4" hidden>
+          <div class="text-5xl" aria-hidden="true">🔍</div>
+          <h2 class="font-heading text-2xl text-forest">No products found</h2>
+          <p class="my-2">We could not find any products matching <strong id="no-results-term"></strong>. Check the spelling, try a different keyword or clear the filters.</p>
+          <button type="button" id="clear-filters-2" class="bg-primary text-white font-bold py-2 px-4 rounded-lg border-2 border-primary hover:bg-forest">Clear search and filters</button>
+        </div>
+        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <article class="flex flex-col gap-1 bg-white border border-green-200 rounded-lg shadow p-4" data-product data-category="indoor" data-stock="12" data-name="Red Hybrid Rose Plant" data-desc="A healthy potted hybrid rose with deep red blooms. Suitable for patios and sunny windows.">
+            <div class="bg-leaf rounded-lg h-32 flex items-center justify-center text-6xl" aria-hidden="true">🌹</div>
+            <span class="text-xs font-bold uppercase text-earth">Indoor Plants</span>
+            <h3 class="font-heading font-semibold text-lg text-forest"><a href="../03_Frontend_Prototype/product.html?id=1" class="no-underline">Red Hybrid Rose Plant</a></h3>
+            <span class="font-bold text-lg">LKR 850</span>
+            <span class="self-start text-xs font-bold px-2 py-0.5 rounded-full bg-green-100 text-green-900">In stock</span>
+            <button type="button" data-add="1" data-add-name="Red Hybrid Rose Plant" class="mt-auto bg-primary text-white font-bold py-2 px-4 rounded-lg border-2 border-primary hover:bg-forest">+ Add to Cart</button>
+          </article>
+          <article class="flex flex-col gap-1 bg-white border border-green-200 rounded-lg shadow p-4" data-product data-category="indoor" data-stock="20" data-name="Money Plant in Clay Pot" data-desc="Easy-care climbing plant in a small clay pot. Ideal for beginners and shaded rooms.">
+            <div class="bg-leaf rounded-lg h-32 flex items-center justify-center text-6xl" aria-hidden="true">🪴</div>
+            <span class="text-xs font-bold uppercase text-earth">Indoor Plants</span>
+            <h3 class="font-heading font-semibold text-lg text-forest"><a href="../03_Frontend_Prototype/product.html?id=2" class="no-underline">Money Plant in Clay Pot</a></h3>
+            <span class="font-bold text-lg">LKR 700</span>
+            <span class="self-start text-xs font-bold px-2 py-0.5 rounded-full bg-green-100 text-green-900">In stock</span>
+            <button type="button" data-add="2" data-add-name="Money Plant in Clay Pot" class="mt-auto bg-primary text-white font-bold py-2 px-4 rounded-lg border-2 border-primary hover:bg-forest">+ Add to Cart</button>
+          </article>
+          <article class="flex flex-col gap-1 bg-white border border-green-200 rounded-lg shadow p-4" data-product data-category="seedlings" data-stock="30" data-name="Green Chilli Pack (x5)" data-desc="Pack of five green chilli seedlings, ready to transplant into a garden bed or grow bag.">
+            <div class="bg-leaf rounded-lg h-32 flex items-center justify-center text-6xl" aria-hidden="true">🌶️</div>
+            <span class="text-xs font-bold uppercase text-earth">Seedlings</span>
+            <h3 class="font-heading font-semibold text-lg text-forest"><a href="../03_Frontend_Prototype/product.html?id=3" class="no-underline">Green Chilli Pack (x5)</a></h3>
+            <span class="font-bold text-lg">LKR 300</span>
+            <span class="self-start text-xs font-bold px-2 py-0.5 rounded-full bg-green-100 text-green-900">In stock</span>
+            <button type="button" data-add="3" data-add-name="Green Chilli Pack (x5)" class="mt-auto bg-primary text-white font-bold py-2 px-4 rounded-lg border-2 border-primary hover:bg-forest">+ Add to Cart</button>
+          </article>
+          <article class="flex flex-col gap-1 bg-white border border-green-200 rounded-lg shadow p-4" data-product data-category="seedlings" data-stock="4" data-name="Tomato Seedling Pack (x4)" data-desc="Four strong tomato seedlings. Stake the plants once they reach 30 cm.">
+            <div class="bg-leaf rounded-lg h-32 flex items-center justify-center text-6xl" aria-hidden="true">🍅</div>
+            <span class="text-xs font-bold uppercase text-earth">Seedlings</span>
+            <h3 class="font-heading font-semibold text-lg text-forest"><a href="../03_Frontend_Prototype/product.html?id=4" class="no-underline">Tomato Seedling Pack (x4)</a></h3>
+            <span class="font-bold text-lg">LKR 350</span>
+            <span class="self-start text-xs font-bold px-2 py-0.5 rounded-full bg-sun text-neutral-900">Low stock (4 left)</span>
+            <button type="button" data-add="4" data-add-name="Tomato Seedling Pack (x4)" class="mt-auto bg-primary text-white font-bold py-2 px-4 rounded-lg border-2 border-primary hover:bg-forest">+ Add to Cart</button>
+          </article>
+          <article class="flex flex-col gap-1 bg-white border border-green-200 rounded-lg shadow p-4" data-product data-category="tools" data-stock="0" data-name="Steel Pruning Shears" data-desc="Hardened steel pruning shears with a comfortable non-slip grip.">
+            <div class="bg-leaf rounded-lg h-32 flex items-center justify-center text-6xl" aria-hidden="true">✂️</div>
+            <span class="text-xs font-bold uppercase text-earth">Gardening Tools</span>
+            <h3 class="font-heading font-semibold text-lg text-forest"><a href="../03_Frontend_Prototype/product.html?id=5" class="no-underline">Steel Pruning Shears</a></h3>
+            <span class="font-bold text-lg">LKR 1,650</span>
+            <span class="self-start text-xs font-bold px-2 py-0.5 rounded-full bg-red-100 text-red-900">Out of stock</span>
+            <button type="button" disabled class="mt-auto bg-slate-400 text-white font-bold py-2 px-4 rounded-lg cursor-not-allowed">Out of stock</button>
+          </article>
+          <article class="flex flex-col gap-1 bg-white border border-green-200 rounded-lg shadow p-4" data-product data-category="tools" data-stock="7" data-name="Steel Trowel &amp; Fork Set" data-desc="Two-piece hand trowel and fork set for planting and loosening soil.">
+            <div class="bg-leaf rounded-lg h-32 flex items-center justify-center text-6xl" aria-hidden="true">🧰</div>
+            <span class="text-xs font-bold uppercase text-earth">Gardening Tools</span>
+            <h3 class="font-heading font-semibold text-lg text-forest"><a href="../03_Frontend_Prototype/product.html?id=6" class="no-underline">Steel Trowel & Fork Set</a></h3>
+            <span class="font-bold text-lg">LKR 1,200</span>
+            <span class="self-start text-xs font-bold px-2 py-0.5 rounded-full bg-green-100 text-green-900">In stock</span>
+            <button type="button" data-add="6" data-add-name="Steel Trowel &amp; Fork Set" class="mt-auto bg-primary text-white font-bold py-2 px-4 rounded-lg border-2 border-primary hover:bg-forest">+ Add to Cart</button>
+          </article>
+          <article class="flex flex-col gap-1 bg-white border border-green-200 rounded-lg shadow p-4" data-product data-category="watering" data-stock="2" data-name="Heavy Duty Hose 15m" data-desc="15 metre reinforced garden hose with brass connector.">
+            <div class="bg-leaf rounded-lg h-32 flex items-center justify-center text-6xl" aria-hidden="true">🚿</div>
+            <span class="text-xs font-bold uppercase text-earth">Watering Kits</span>
+            <h3 class="font-heading font-semibold text-lg text-forest"><a href="../03_Frontend_Prototype/product.html?id=7" class="no-underline">Heavy Duty Hose 15m</a></h3>
+            <span class="font-bold text-lg">LKR 2,400</span>
+            <span class="self-start text-xs font-bold px-2 py-0.5 rounded-full bg-sun text-neutral-900">Low stock (2 left)</span>
+            <button type="button" data-add="7" data-add-name="Heavy Duty Hose 15m" class="mt-auto bg-primary text-white font-bold py-2 px-4 rounded-lg border-2 border-primary hover:bg-forest">+ Add to Cart</button>
+          </article>
+          <article class="flex flex-col gap-1 bg-white border border-green-200 rounded-lg shadow p-4" data-product data-category="watering" data-stock="9" data-name="Copper Watering Can" data-desc="Two-litre copper-finish watering can with a long spout for indoor plants.">
+            <div class="bg-leaf rounded-lg h-32 flex items-center justify-center text-6xl" aria-hidden="true">🪣</div>
+            <span class="text-xs font-bold uppercase text-earth">Watering Kits</span>
+            <h3 class="font-heading font-semibold text-lg text-forest"><a href="../03_Frontend_Prototype/product.html?id=8" class="no-underline">Copper Watering Can</a></h3>
+            <span class="font-bold text-lg">LKR 1,850</span>
+            <span class="self-start text-xs font-bold px-2 py-0.5 rounded-full bg-green-100 text-green-900">In stock</span>
+            <button type="button" data-add="8" data-add-name="Copper Watering Can" class="mt-auto bg-primary text-white font-bold py-2 px-4 rounded-lg border-2 border-primary hover:bg-forest">+ Add to Cart</button>
+          </article>
+          <article class="flex flex-col gap-1 bg-white border border-green-200 rounded-lg shadow p-4" data-product data-category="fertilizers" data-stock="25" data-name="Organic Compost 5kg" data-desc="Rich organic compost made from garden waste. Improves soil structure.">
+            <div class="bg-leaf rounded-lg h-32 flex items-center justify-center text-6xl" aria-hidden="true">🌱</div>
+            <span class="text-xs font-bold uppercase text-earth">Fertilizers</span>
+            <h3 class="font-heading font-semibold text-lg text-forest"><a href="../03_Frontend_Prototype/product.html?id=9" class="no-underline">Organic Compost 5kg</a></h3>
+            <span class="font-bold text-lg">LKR 450</span>
+            <span class="self-start text-xs font-bold px-2 py-0.5 rounded-full bg-green-100 text-green-900">In stock</span>
+            <button type="button" data-add="9" data-add-name="Organic Compost 5kg" class="mt-auto bg-primary text-white font-bold py-2 px-4 rounded-lg border-2 border-primary hover:bg-forest">+ Add to Cart</button>
+          </article>
+          <article class="flex flex-col gap-1 bg-white border border-green-200 rounded-lg shadow p-4" data-product data-category="fertilizers" data-stock="15" data-name="Liquid Plant Food 500ml" data-desc="Balanced liquid feed for flowering and leafy plants.">
+            <div class="bg-leaf rounded-lg h-32 flex items-center justify-center text-6xl" aria-hidden="true">🧴</div>
+            <span class="text-xs font-bold uppercase text-earth">Fertilizers</span>
+            <h3 class="font-heading font-semibold text-lg text-forest"><a href="../03_Frontend_Prototype/product.html?id=10" class="no-underline">Liquid Plant Food 500ml</a></h3>
+            <span class="font-bold text-lg">LKR 520</span>
+            <span class="self-start text-xs font-bold px-2 py-0.5 rounded-full bg-green-100 text-green-900">In stock</span>
+            <button type="button" data-add="10" data-add-name="Liquid Plant Food 500ml" class="mt-auto bg-primary text-white font-bold py-2 px-4 rounded-lg border-2 border-primary hover:bg-forest">+ Add to Cart</button>
+          </article>
+          <article class="flex flex-col gap-1 bg-white border border-green-200 rounded-lg shadow p-4" data-product data-category="indoor" data-stock="5" data-name="Orchid in Ceramic Pot" data-desc="Flowering orchid in a decorative ceramic pot.">
+            <div class="bg-leaf rounded-lg h-32 flex items-center justify-center text-6xl" aria-hidden="true">🌸</div>
+            <span class="text-xs font-bold uppercase text-earth">Indoor Plants</span>
+            <h3 class="font-heading font-semibold text-lg text-forest"><a href="../03_Frontend_Prototype/product.html?id=11" class="no-underline">Orchid in Ceramic Pot</a></h3>
+            <span class="font-bold text-lg">LKR 2,100</span>
+            <span class="self-start text-xs font-bold px-2 py-0.5 rounded-full bg-sun text-neutral-900">Low stock (5 left)</span>
+            <button type="button" data-add="11" data-add-name="Orchid in Ceramic Pot" class="mt-auto bg-primary text-white font-bold py-2 px-4 rounded-lg border-2 border-primary hover:bg-forest">+ Add to Cart</button>
+          </article>
+          <article class="flex flex-col gap-1 bg-white border border-green-200 rounded-lg shadow p-4" data-product data-category="watering" data-stock="6" data-name="Drip Irrigation Kit" data-desc="Starter drip irrigation kit for up to 20 plants, with tubing and emitters.">
+            <div class="bg-leaf rounded-lg h-32 flex items-center justify-center text-6xl" aria-hidden="true">💧</div>
+            <span class="text-xs font-bold uppercase text-earth">Watering Kits</span>
+            <h3 class="font-heading font-semibold text-lg text-forest"><a href="../03_Frontend_Prototype/product.html?id=12" class="no-underline">Drip Irrigation Kit</a></h3>
+            <span class="font-bold text-lg">LKR 3,200</span>
+            <span class="self-start text-xs font-bold px-2 py-0.5 rounded-full bg-green-100 text-green-900">In stock</span>
+            <button type="button" data-add="12" data-add-name="Drip Irrigation Kit" class="mt-auto bg-primary text-white font-bold py-2 px-4 rounded-lg border-2 border-primary hover:bg-forest">+ Add to Cart</button>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="bg-forest text-green-50 text-sm text-center py-6 px-4 mt-10">
+    <p><strong>Roots &amp; Leaves Nursery &amp; Agro Equipment</strong> | Cash on Delivery islandwide (flat LKR 350)</p>
+    <p>Demo e-commerce prototype for HND Unit 09 – all products and customers are fictional.</p>
+  </footer>
+  <script src="js/catalogue.js"></script>
+</body>
+</html>

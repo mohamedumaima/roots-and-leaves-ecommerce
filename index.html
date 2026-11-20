@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roots &amp; Leaves – Nursery &amp; Agro Equipment E-Commerce</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --primary:#2F5D3A; --forest:#1B3821; --earth:#6B4F35; --cream:#FAF7F0; --leaf:#E8F1E4; --sun:#F2B134; --border:#D4DDD0; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Open Sans',Segoe UI,Arial,sans-serif; background:var(--cream); color:#1F2A22; line-height:1.6; }
+    header { background:var(--primary); color:#fff; padding:2.25rem 1.25rem; text-align:center; border-bottom:5px solid var(--sun); }
+    header h1 { font-family:'Poppins',sans-serif; font-size:2rem; margin-bottom:0.4rem; }
+    header p { color:#E8F1E4; max-width:740px; margin:0 auto; font-size:0.98rem; }
+    main { max-width:1020px; margin:2rem auto; padding:0 1.25rem 3rem; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:1.25rem; }
+    .card { background:#fff; border:1px solid var(--border); border-radius:12px; padding:1.4rem; display:flex; flex-direction:column; gap:0.65rem; box-shadow:0 2px 8px rgba(27,56,33,0.06); }
+    .tag { align-self:flex-start; background:var(--leaf); color:var(--primary); font-weight:700; font-size:0.75rem; padding:0.2rem 0.6rem; border-radius:999px; text-transform:uppercase; }
+    .card h2 { font-family:'Poppins',sans-serif; color:var(--forest); font-size:1.18rem; }
+    .card p { font-size:0.92rem; color:#4A594E; flex:1; }
+    .btn { display:inline-block; text-align:center; background:var(--primary); color:#fff; text-decoration:none; font-weight:700; padding:0.65rem 1rem; border-radius:8px; margin-top:0.4rem; transition:background .15s; }
+    .btn:hover { background:var(--forest); }
+    .btn-outline { background:#fff; color:var(--primary); border:2px solid var(--primary); }
+    .btn-outline:hover { background:var(--leaf); color:var(--forest); }
+    .note-box { margin-top:1.75rem; background:var(--leaf); border-left:6px solid var(--primary); padding:1.25rem; border-radius:8px; }
+    .note-box h3 { font-family:'Poppins',sans-serif; color:var(--forest); margin-bottom:0.4rem; font-size:1.05rem; }
+    code { background:#fff; padding:0.15rem 0.4rem; border-radius:4px; font-size:0.88rem; border:1px solid var(--border); }
+    footer { text-align:center; padding:1.5rem; background:var(--forest); color:#E8F1E4; font-size:0.88rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🌱 Roots &amp; Leaves</h1>
+    <p>Nursery &amp; Agro Equipment E-Commerce Web Application · HTML5, CSS3, Tailwind CSS, JavaScript, PHP 8 (PDO) &amp; MariaDB/MySQL</p>
+  </header>
+
+  <main>
+    <div class="grid">
+      <article class="card">
+        <span class="tag">HTML5 · CSS3 · JS</span>
+        <h2>Front-End Prototype</h2>
+        <p>Responsive 13-page storefront and simulated administrator interface with client-side registration validation and Cash on Delivery checkout flow.</p>
+        <a class="btn" href="03_Frontend_Prototype/index.html">Launch Storefront →</a>
+        <a class="btn btn-outline" href="03_Frontend_Prototype/register.html">Open Registration Form</a>
+      </article>
+
+      <article class="card">
+        <span class="tag">Tailwind CSS</span>
+        <h2>Tailwind CSS Interface</h2>
+        <p>Equivalent Tailwind CSS implementations of the Product Catalogue and Customer Registration pages sharing the exact JavaScript validation and filtering modules.</p>
+        <a class="btn" href="04_Tailwind_Prototype/catalogue.html">Open Tailwind Catalogue →</a>
+        <a class="btn btn-outline" href="04_Tailwind_Prototype/register.html">Open Tailwind Registration</a>
+      </article>
+
+      <article class="card">
+        <span class="tag">PHP 8 · PDO · SQL</span>
+        <h2>Full-Stack PHP &amp; Database App</h2>
+        <p>Complete server-side e-commerce application with bcrypt password hashing, PDO prepared statements, transactional COD checkout, role-based access control, and admin CRUD.</p>
+        <a class="btn" href="https://github.com/mohamedumaima/roots-and-leaves-ecommerce/tree/main/05_Backend_Application" target="_blank" rel="noopener">Browse PHP Source Code ↗</a>
+        <a class="btn btn-outline" href="https://github.com/mohamedumaima/roots-and-leaves-ecommerce/tree/main/06_Database" target="_blank" rel="noopener">View SQL Schema Scripts ↗</a>
+      </article>
+    </div>
+
+    <section class="note-box">
+      <h3>Running the Full PHP + SQL Shop Locally</h3>
+      <p>
+        GitHub Pages hosts static front-end code only. To run the PHP + MariaDB backend locally on XAMPP, launch <code>05_Backend_Application/START_LOCAL_SERVER.bat</code> and open <code>http://localhost:8000/index.php</code>.<br>
+        <strong>Demo Customer:</strong> <code>customer@demo.lk</code> / <code>Demo1234</code> &nbsp;|&nbsp;
+        <strong>Demo Admin:</strong> <code>admin@demo.lk</code> / <code>Admin1234</code>
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    Roots &amp; Leaves Nursery &amp; Agro Equipment E-Commerce · M L Umaima (col62825)
+  </footer>
+</body>
+</html>
