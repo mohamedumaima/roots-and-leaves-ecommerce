@@ -22,13 +22,13 @@ $catStmt = $pdo->query(
 );
 $categories = $catStmt->fetchAll();
 
-$categoryIcons = [
-    'indoor'      => '🪴',
-    'seedlings'   => '🌱',
-    'tools'       => '🧰',
-    'watering'    => '🚿',
-    'fertilizers' => '🧴',
-    'planters'    => '🏺',
+$categoryThumbs = [
+    'indoor'      => 'images/prod-02-money-plant.jpg',
+    'seedlings'   => 'images/prod-03-chilli-seedlings.jpg',
+    'tools'       => 'images/prod-06-trowel-fork.jpg',
+    'watering'    => 'images/prod-08-watering-can.jpg',
+    'fertilizers' => 'images/prod-09-organic-compost.jpg',
+    'planters'    => 'images/prod-11-orchid-pot.jpg',
 ];
 
 // Fetch 4 featured active products
@@ -60,10 +60,10 @@ require_once __DIR__ . '/includes/header.php';
   <h2 id="cat-heading">Shop by Category</h2>
   <div class="grid grid-5">
     <?php foreach ($categories as $cat): ?>
-      <?php $icon = $categoryIcons[$cat['slug']] ?? '🌿'; ?>
+      <?php $thumb = $categoryThumbs[$cat['slug']] ?? 'images/prod-01-rose.jpg'; ?>
       <a class="cat-card" href="catalogue.php?category=<?= e($cat['slug']) ?>">
-        <span class="icon" aria-hidden="true"><?= e($icon) ?></span>
-        <?= e($cat['category_name']) ?>
+        <img class="cat-thumb" src="<?= e($thumb) ?>" alt="<?= e($cat['category_name']) ?>" loading="lazy">
+        <span><?= e($cat['category_name']) ?></span>
         <div class="muted" style="font-size:.8rem;font-weight:400"><?= (int)$cat['product_count'] ?> active items</div>
       </a>
     <?php endforeach; ?>
@@ -79,13 +79,13 @@ require_once __DIR__ . '/includes/header.php';
     <?php foreach ($featuredProducts as $p): ?>
       <?php $badge = stock_badge((int)$p['stock_qty']); ?>
       <article class="card product-card">
-        <div class="product-img" aria-hidden="true">
+        <a class="product-img" href="product.php?id=<?= (int)$p['product_id'] ?>">
           <?php if (!empty($p['image_path'])): ?>
-            <img src="<?= e($p['image_path']) ?>" alt="<?= e($p['product_name']) ?>">
+            <img src="<?= e($p['image_path']) ?>" alt="<?= e($p['product_name']) ?>" loading="lazy">
           <?php else: ?>
             <?= e($p['icon_emoji']) ?>
           <?php endif; ?>
-        </div>
+        </a>
         <span class="cat"><?= e($p['category_name']) ?></span>
         <h3><a href="product.php?id=<?= (int)$p['product_id'] ?>"><?= e($p['product_name']) ?></a></h3>
         <span class="price"><?= e(format_lkr($p['price'])) ?></span>
@@ -105,6 +105,21 @@ require_once __DIR__ . '/includes/header.php';
         </div>
       </article>
     <?php endforeach; ?>
+  </div>
+</section>
+
+<section class="trust-strip" aria-label="Store guarantees">
+  <div class="trust-item">
+    <strong>Islandwide Cash on Delivery</strong>
+    <span class="muted">Flat <?= e(format_lkr(DELIVERY_FEE_LKR)) ?> delivery fee — pay only when your order arrives.</span>
+  </div>
+  <div class="trust-item">
+    <strong>Nursery-Raised Healthy Plants</strong>
+    <span class="muted">Every plant and seedling is inspected for strong roots before dispatch.</span>
+  </div>
+  <div class="trust-item">
+    <strong>Care Guides Included</strong>
+    <span class="muted">Clear watering, sunlight, and soil tips on every product page.</span>
   </div>
 </section>
 

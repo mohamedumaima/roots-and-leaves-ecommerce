@@ -121,13 +121,13 @@ require_once __DIR__ . '/includes/header.php';
         <?php foreach ($products as $p): ?>
           <?php $badge = stock_badge((int)$p['stock_qty']); ?>
           <article class="card product-card">
-            <div class="product-img" aria-hidden="true">
+            <a class="product-img" href="product.php?id=<?= (int)$p['product_id'] ?>">
               <?php if (!empty($p['image_path'])): ?>
-                <img src="<?= e($p['image_path']) ?>" alt="<?= e($p['product_name']) ?>">
+                <img src="<?= e($p['image_path']) ?>" alt="<?= e($p['product_name']) ?>" loading="lazy">
               <?php else: ?>
                 <?= e($p['icon_emoji']) ?>
               <?php endif; ?>
-            </div>
+            </a>
             <span class="cat"><?= e($p['category_name']) ?></span>
             <h3><a href="product.php?id=<?= (int)$p['product_id'] ?>"><?= e($p['product_name']) ?></a></h3>
             <span class="price"><?= e(format_lkr($p['price'])) ?></span>

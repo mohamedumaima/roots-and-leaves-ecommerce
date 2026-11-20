@@ -129,12 +129,20 @@ require_once __DIR__ . '/includes/header.php';
             <?php foreach ($items as $item): ?>
               <tr>
                 <td>
-                  <span aria-hidden="true"><?= e($item['icon_emoji']) ?></span>
-                  <a href="product.php?id=<?= (int)$item['product_id'] ?>"><strong><?= e($item['product_name']) ?></strong></a>
-                  <div class="muted" style="font-size:.8rem"><?= e($item['category_name']) ?> (<?= (int)$item['stock_qty'] ?> in stock)</div>
-                  <?php if ($item['issue'] !== ''): ?>
-                    <div class="field-error" role="alert">⚠ <?= e($item['issue']) ?></div>
-                  <?php endif; ?>
+                  <div class="cart-item-cell">
+                    <?php if (!empty($item['image_path'])): ?>
+                      <img class="cart-thumb" src="<?= e($item['image_path']) ?>" alt="<?= e($item['product_name']) ?>">
+                    <?php else: ?>
+                      <span aria-hidden="true"><?= e($item['icon_emoji']) ?></span>
+                    <?php endif; ?>
+                    <div>
+                      <a href="product.php?id=<?= (int)$item['product_id'] ?>"><strong><?= e($item['product_name']) ?></strong></a>
+                      <div class="muted" style="font-size:.8rem"><?= e($item['category_name']) ?> (<?= (int)$item['stock_qty'] ?> in stock)</div>
+                      <?php if ($item['issue'] !== ''): ?>
+                        <div class="field-error" role="alert">⚠ <?= e($item['issue']) ?></div>
+                      <?php endif; ?>
+                    </div>
+                  </div>
                 </td>
                 <td><?= e(format_lkr($item['unit_price'])) ?></td>
                 <td>

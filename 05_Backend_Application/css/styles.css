@@ -94,12 +94,28 @@ main.container { padding-top: 1.5rem; padding-bottom: 2.5rem; min-height: 68vh; 
 .alert-success { background: #dff3e5; border-color: var(--success); color: #134d27; }
 .alert-error { background: #fbe4e2; border-color: var(--error); color: #6e1510; }
 .alert-warning { background: #fff2d1; border-color: #a06a00; color: #5c3d00; }
-.hero { background: var(--primary); color: #fff; border-radius: var(--radius); padding: 2.5rem 2rem; margin-bottom: 1.5rem; }
-.hero h1 { color: #fff; font-size: 2.2rem; }
+.hero {
+  background: linear-gradient(100deg, rgba(20, 48, 27, 0.88) 0%, rgba(47, 93, 58, 0.72) 55%, rgba(20, 48, 27, 0.35) 100%),
+              url("../images/hero-nursery.jpg") center/cover no-repeat;
+  color: #fff;
+  border-radius: 12px;
+  padding: 3.5rem 2.5rem;
+  margin-bottom: 1.75rem;
+  box-shadow: 0 8px 24px rgba(27, 56, 33, .18);
+}
+.hero h1 { color: #fff; font-size: 2.35rem; max-width: 620px; text-shadow: 0 2px 6px rgba(0,0,0,.35); }
+.hero p { max-width: 560px; font-size: 1.05rem; color: #f3f7f2; text-shadow: 0 1px 4px rgba(0,0,0,.3); }
 .hero .btn { background: var(--accent); border-color: var(--accent); color: #1a1a1a; }
-.cat-card { text-align: center; text-decoration: none; color: var(--text); background: var(--surface); border-radius: var(--radius); padding: 1rem .5rem; font-weight: 600; border: 2px solid transparent; display: block; }
-.cat-card:hover { border-color: var(--primary); }
-.cat-card .icon { display: block; font-size: 2rem; margin-bottom: .25rem; }
+.hero .btn:hover { background: #e09f1f; border-color: #e09f1f; }
+.trust-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 2rem; }
+.trust-item { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem; text-align: center; }
+.trust-item strong { display: block; color: var(--primary-dark); margin-bottom: .2rem; }
+.cat-card { text-align: center; text-decoration: none; color: var(--text); background: #fff; border-radius: var(--radius); padding: .65rem; font-weight: 600; border: 1px solid var(--border); box-shadow: var(--shadow); transition: transform .18s, border-color .18s; display: flex; flex-direction: column; gap: .4rem; }
+.cat-card:hover { border-color: var(--primary); transform: translateY(-2px); }
+.cat-card .cat-thumb { width: 100%; height: 110px; object-fit: cover; border-radius: 6px; display: block; }
+.cart-item-cell { display: flex; align-items: center; gap: .75rem; }
+.cart-thumb { width: 52px; height: 52px; object-fit: cover; border-radius: 6px; border: 1px solid var(--border); flex-shrink: 0; }
+.admin-thumb { width: 42px; height: 42px; object-fit: cover; border-radius: 6px; border: 1px solid var(--border); flex-shrink: 0; }
 .filter-pills { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1rem; }
 .filter-pill { text-decoration: none; padding: .35rem .8rem; border-radius: 99px; border: 1px solid var(--primary); color: var(--primary); font-weight: 600; font-size: .88rem; background: #fff; }
 .filter-pill.active, .filter-pill:hover { background: var(--primary); color: #fff; }
@@ -128,9 +144,11 @@ input[data-valid="true"] { border-color: var(--success); }
 .filters fieldset { border: 0; padding: 0; margin: 0 0 1rem; }
 .filters legend { font-weight: 700; margin-bottom: .4rem; }
 .filters label { font-weight: 400; display: flex; gap: .5rem; align-items: center; margin-bottom: .3rem; cursor: pointer; }
-.product-card { display: flex; flex-direction: column; gap: .35rem; }
-.product-img { background: var(--surface); border-radius: var(--radius); height: 140px; display: flex; align-items: center; justify-content: center; font-size: 3.5rem; overflow: hidden; }
-.product-img img { width: 100%; height: 100%; object-fit: cover; }
+.product-card { display: flex; flex-direction: column; gap: .4rem; transition: transform .18s, box-shadow .18s; }
+.product-card:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(27, 56, 33, .14); }
+.product-img { background: var(--surface); border-radius: var(--radius); height: 210px; display: flex; align-items: center; justify-content: center; font-size: 3.5rem; overflow: hidden; margin-bottom: .25rem; }
+.product-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .28s ease; }
+.product-card:hover .product-img img { transform: scale(1.04); }
 .product-card .cat { font-size: .75rem; font-weight: 700; text-transform: uppercase; color: var(--secondary); }
 .product-card h3 a { text-decoration: none; color: var(--primary-dark); }
 .product-card h3 a:hover { text-decoration: underline; }
@@ -140,8 +158,8 @@ input[data-valid="true"] { border-color: var(--success); }
 .empty-state { text-align: center; padding: 2.5rem 1rem; }
 .empty-state .icon { font-size: 3rem; margin-bottom: .5rem; }
 .details-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
-.details-img { background: var(--surface); border-radius: var(--radius); font-size: 8rem; display: flex; align-items: center; justify-content: center; min-height: 320px; overflow: hidden; }
-.details-img img { width: 100%; max-height: 380px; object-fit: cover; }
+.details-img { background: var(--surface); border-radius: 12px; font-size: 8rem; display: flex; align-items: center; justify-content: center; overflow: hidden; box-shadow: var(--shadow); }
+.details-img img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; }
 .qty { display: inline-flex; align-items: center; gap: .4rem; }
 .qty button { width: 2.4rem; height: 2.4rem; border: 2px solid var(--primary); background: #fff; border-radius: var(--radius); font-size: 1.2rem; cursor: pointer; font-weight: 700; }
 .qty input { width: 4.5rem; text-align: center; }
@@ -182,7 +200,7 @@ th { background: var(--surface); font-family: "Poppins", sans-serif; font-size: 
 }
 @media (max-width: 600px) {
   h1 { font-size: 1.5rem; }
-  .grid-4, .grid-3, .grid-5, .form-row { grid-template-columns: 1fr; }
+  .grid-4, .grid-3, .grid-5, .form-row, .trust-strip { grid-template-columns: 1fr; }
   .menu-toggle { display: inline-block; margin: .4rem 0; }
   .nav-bar ul { display: none; flex-direction: column; }
   .nav-bar ul.open { display: flex; }

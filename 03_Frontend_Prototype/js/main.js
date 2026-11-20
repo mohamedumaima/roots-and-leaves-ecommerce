@@ -69,7 +69,7 @@ function rlRenderFooter() {
   const f = document.getElementById("site-footer");
   if (!f) return;
   f.innerHTML = '<footer class="site-footer"><p><strong>Roots &amp; Leaves Nursery &amp; Agro Equipment</strong> | Cash on Delivery islandwide (flat LKR 350)</p>' +
-    '<p>Demo e-commerce prototype for HND Unit 09 – all products and customers are fictional.</p><p>Support: 077-1234567 | hello@rootsandleaves.lk</p></footer>';
+    '<p>Fresh nursery plants, seedlings, gardening tools and watering equipment delivered across Sri Lanka.</p><p>Support: 077-1234567 | hello@rootsandleaves.lk</p></footer>';
 }
 
 /* ---------- page logic ---------- */
@@ -80,7 +80,7 @@ const RLPages = {
   },
   cardHtml(p) {
     const s = rlStockInfo(p.stock);
-    return '<article class="card product-card"><div class="product-img" aria-hidden="true">' + p.icon + '</div>' +
+    return '<article class="card product-card"><a class="product-img" href="product.html?id=' + p.id + '"><img src="' + p.img + '" alt="' + p.name + '" loading="lazy"></a>' +
       '<span class="cat">' + rlCategoryName(p.cat) + '</span><h3><a href="product.html?id=' + p.id + '">' + p.name + '</a></h3>' +
       '<span class="price">' + rlFormat(p.price) + '</span><span class="badge ' + s.cls + '">' + s.label + '</span>' +
       (p.stock > 0 ? '<button class="btn" type="button" data-add="' + p.id + '">+ Add to Cart</button>' : '<button class="btn" type="button" disabled>Out of stock</button>') + '</article>';
@@ -97,7 +97,7 @@ const RLPages = {
     const s = rlStockInfo(p.stock);
     box.innerHTML =
       '<div class="breadcrumb"><a href="index.html">Home</a> › <a href="catalogue.html">Shop</a> › ' + p.name + '</div>' +
-      '<div class="details-layout"><div class="details-img" role="img" aria-label="Illustration of ' + p.name + '">' + p.icon + '</div><div>' +
+      '<div class="details-layout"><div class="details-img"><img src="' + p.img + '" alt="' + p.name + '"></div><div>' +
       '<p class="muted">' + rlCategoryName(p.cat) + '</p><h1>' + p.name + '</h1><p class="price" style="font-size:1.6rem">' + rlFormat(p.price) + '</p>' +
       '<p><span class="badge ' + s.cls + '">' + s.label + '</span>' + (p.stock > 0 ? ' <span class="muted">' + p.stock + ' available</span>' : '') + '</p>' +
       '<p>' + p.desc + '</p><h2>Care guide</h2><p>' + p.care + '</p>' +
@@ -129,7 +129,7 @@ const RLPages = {
       let sub = 0;
       const rows = cart.map(l => {
         const p = RL_PRODUCTS.find(p => p.id === l.id); const line = p.price * l.qty; sub += line;
-        return '<tr><td><span aria-hidden="true">' + p.icon + '</span> <a href="product.html?id=' + p.id + '">' + p.name + '</a></td><td>' + rlFormat(p.price) + '</td>' +
+        return '<tr><td><div class="cart-item-cell"><img class="cart-thumb" src="' + p.img + '" alt="' + p.name + '"><a href="product.html?id=' + p.id + '"><strong>' + p.name + '</strong></a></div></td><td>' + rlFormat(p.price) + '</td>' +
           '<td><label class="visually-hidden" for="q' + p.id + '">Quantity for ' + p.name + '</label><input class="inline-input" id="q' + p.id + '" type="number" min="1" max="' + p.stock + '" value="' + l.qty + '" data-qty="' + p.id + '" /></td>' +
           '<td>' + rlFormat(line) + '</td><td><button class="btn btn-danger btn-small" type="button" data-remove="' + p.id + '">Remove</button></td></tr>';
       }).join("");

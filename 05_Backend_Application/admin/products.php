@@ -376,12 +376,21 @@ require_once __DIR__ . '/../includes/admin_header.php';
         <tr>
           <td>#<?= $pid ?></td>
           <td>
-            <?= e($p['icon_emoji']) ?> <strong><?= e($p['product_name']) ?></strong>
-            <div style="margin-top:.15rem">
-              <span class="badge <?= e($badge['class']) ?>"><?= e($badge['label']) ?></span>
-              <?php if ($hasOrders): ?>
-                <span class="muted" style="font-size:.78rem">· Used in <?= (int)$p['order_ref_count'] ?> order(s)</span>
+            <div class="cart-item-cell">
+              <?php if (!empty($p['image_path'])): ?>
+                <img class="admin-thumb" src="../<?= e($p['image_path']) ?>" alt="<?= e($p['product_name']) ?>">
+              <?php else: ?>
+                <span><?= e($p['icon_emoji']) ?></span>
               <?php endif; ?>
+              <div>
+                <strong><?= e($p['product_name']) ?></strong>
+                <div style="margin-top:.15rem">
+                  <span class="badge <?= e($badge['class']) ?>"><?= e($badge['label']) ?></span>
+                  <?php if ($hasOrders): ?>
+                    <span class="muted" style="font-size:.78rem">· Used in <?= (int)$p['order_ref_count'] ?> order(s)</span>
+                  <?php endif; ?>
+                </div>
+              </div>
             </div>
           </td>
           <td><?= e($p['category_name']) ?></td>
