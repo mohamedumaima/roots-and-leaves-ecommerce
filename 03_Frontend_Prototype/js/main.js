@@ -48,7 +48,7 @@ function rlRenderHeader() {
     '<a class="skip-link" href="#main">Skip to main content</a>' +
     '<div class="prototype-banner" role="note">PROTOTYPE – front-end demonstration only. No server, no real accounts, orders or payments. All data is fictional.</div>' +
     '<header class="site-header"><div class="container header-top">' +
-      '<a class="logo" href="index.html" aria-label="Roots and Leaves home">🌱 Roots <span>&amp;</span> Leaves</a>' +
+      '<a class="logo" href="index.html" aria-label="Roots and Leaves home"><img class="logo-img" src="images/logo.png" alt="Roots &amp; Leaves logo">Roots <span>&amp;</span> Leaves</a>' +
       '<form class="search-form" role="search" action="catalogue.html" method="get">' +
         '<label class="visually-hidden" for="hdr-q">Search products</label>' +
         '<input id="hdr-q" name="q" type="search" placeholder="Search plants, seedlings, tools..." />' +
@@ -257,6 +257,11 @@ const RLPages = {
 };
 
 document.addEventListener("DOMContentLoaded", () => {
+  if (!document.querySelector('link[rel="icon"]')) {
+    const fav = document.createElement("link");
+    fav.rel = "icon"; fav.type = "image/png"; fav.href = "images/logo.png";
+    document.head.appendChild(fav);
+  }
   rlRenderHeader(); rlRenderFooter(); RL.updateCartCount();
   const fn = RLPages[document.body.dataset.page]; if (fn) fn();
   document.addEventListener("click", e => {             // add-to-cart buttons on cards

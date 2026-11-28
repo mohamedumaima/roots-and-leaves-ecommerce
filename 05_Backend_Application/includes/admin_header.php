@@ -24,6 +24,7 @@ $flashes = get_flashes();
   <title><?= e($pageTitle ?? 'Admin Portal') ?> – Admin – <?= e(SITE_NAME) ?></title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&amp;family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="../images/logo.png">
   <link rel="stylesheet" href="../css/styles.css">
 </head>
 <body>
@@ -31,7 +32,8 @@ $flashes = get_flashes();
   <div class="admin-layout">
     <nav class="admin-sidebar" aria-label="Administrator navigation">
       <a class="brand" href="dashboard.php">
-        🌱 Roots &amp; Leaves<br><small>ADMIN PORTAL</small>
+        <img class="brand-logo" src="../images/logo.png" alt="Roots &amp; Leaves logo">
+        <span>Roots &amp; Leaves<br><small>ADMIN PORTAL</small></span>
       </a>
       <a class="nav-item" href="dashboard.php"<?= $adminPage === 'dashboard' ? ' aria-current="page"' : '' ?>>Dashboard</a>
       <a class="nav-item" href="products.php"<?= $adminPage === 'products' ? ' aria-current="page"' : '' ?>>Products &amp; Stock</a>

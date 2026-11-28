@@ -46,7 +46,8 @@ main.container { padding-top: 1.5rem; padding-bottom: 2.5rem; min-height: 60vh; 
 .prototype-banner { background: var(--accent); color: #1a1a1a; text-align: center; font-size: .85rem; font-weight: 600; padding: .35rem .5rem; }
 .site-header { background: var(--primary); color: #fff; }
 .header-top { display: flex; align-items: center; gap: 1rem; padding: .75rem 1rem; flex-wrap: wrap; }
-.logo { font-family: "Poppins", sans-serif; font-weight: 700; font-size: 1.35rem; color: #fff; text-decoration: none; margin-right: auto; }
+.logo { font-family: "Poppins", sans-serif; font-weight: 700; font-size: 1.35rem; color: #fff; text-decoration: none; margin-right: auto; display: inline-flex; align-items: center; gap: .6rem; }
+.logo-img { width: 46px; height: 46px; object-fit: contain; background: var(--bg); border-radius: 8px; padding: 3px; box-shadow: 0 2px 5px rgba(0,0,0,.18); flex-shrink: 0; }
 .logo span { color: var(--accent); }
 .search-form { display: flex; flex: 1 1 280px; max-width: 420px; }
 .search-form input { flex: 1; padding: .55rem .75rem; border: 0; border-radius: var(--radius) 0 0 var(--radius); font: inherit; min-width: 0; }
@@ -167,7 +168,8 @@ th { background: var(--surface); font-family: "Poppins", sans-serif; font-size: 
 /* 9. Admin ----------------------------------------------------------------------- */
 .admin-layout { display: grid; grid-template-columns: 230px 1fr; min-height: 70vh; }
 .admin-sidebar { background: var(--primary-dark); color: #fff; padding: 1rem; }
-.admin-sidebar .brand { font-family: "Poppins", sans-serif; font-weight: 700; font-size: 1.1rem; margin-bottom: 1.2rem; display: block; color: #fff; text-decoration: none; }
+.admin-sidebar .brand { font-family: "Poppins", sans-serif; font-weight: 700; font-size: 1.1rem; margin-bottom: 1.2rem; display: flex; align-items: center; gap: .6rem; color: #fff; text-decoration: none; }
+.admin-sidebar .brand-logo { width: 40px; height: 40px; object-fit: contain; background: var(--bg); border-radius: 8px; padding: 3px; flex-shrink: 0; }
 .admin-sidebar a.nav-item { display: block; color: #fff; text-decoration: none; padding: .55rem .75rem; border-radius: var(--radius); margin-bottom: .2rem; }
 .admin-sidebar a.nav-item:hover, .admin-sidebar a.nav-item[aria-current="page"] { background: var(--primary); }
 .admin-main { padding: 1.5rem; }

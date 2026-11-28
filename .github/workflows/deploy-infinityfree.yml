@@ -1,0 +1,35 @@
+name: Deploy PHP App to InfinityFree via FTP
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - '05_Backend_Application/**'
+      - '.github/workflows/deploy-infinityfree.yml'
+  workflow_dispatch:
+
+jobs:
+  ftp-deploy:
+    name: Sync 05_Backend_Application to InfinityFree /htdocs
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Deploy changed files over FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ftpupload.net
+          port: 21
+          username: ${{ secrets.FTP_USERNAME || 'if0_43500062' }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./05_Backend_Application/
+          server-dir: /htdocs/
+          exclude: |
+            **/.git*
+            **/.git*/**
+            START_LOCAL_SERVER.bat
+            includes/config.php
+            includes/config.hosting.example.php
+            uploads/products/**

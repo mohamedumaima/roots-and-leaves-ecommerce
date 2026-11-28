@@ -24,6 +24,7 @@ $flashes = get_flashes();
   <title><?= e($pageTitle ?? 'Roots & Leaves') ?> – <?= e(SITE_NAME) ?></title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&amp;family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="<?= e($prefix) ?>images/logo.png">
   <link rel="stylesheet" href="<?= e($prefix) ?>css/styles.css">
 </head>
 <body>
@@ -31,7 +32,8 @@ $flashes = get_flashes();
   <header class="site-header">
     <div class="container header-top">
       <a class="logo" href="<?= e($prefix) ?>index.php" aria-label="Roots and Leaves home">
-        🌱 Roots <span>&amp;</span> Leaves
+        <img class="logo-img" src="<?= e($prefix) ?>images/logo.png" alt="Roots &amp; Leaves logo">
+        Roots <span>&amp;</span> Leaves
       </a>
       <form class="search-form" role="search" action="<?= e($prefix) ?>catalogue.php" method="get">
         <label class="visually-hidden" for="hdr-q">Search products</label>
