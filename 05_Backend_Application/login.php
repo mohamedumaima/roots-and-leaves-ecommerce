@@ -80,12 +80,6 @@ require_once __DIR__ . '/includes/header.php';
   <h1>Log in</h1>
   <p class="muted">Log in with your customer account to place Cash on Delivery orders, or sign in as a store administrator.</p>
 
-  <div class="alert alert-info">
-    <strong>Demo accounts (seeded in SQL):</strong><br>
-    • Customer: <code>customer@demo.lk</code> / <code>Demo1234</code><br>
-    • Administrator: <code>admin@demo.lk</code> / <code>Admin1234</code>
-  </div>
-
   <?php if ($error !== ''): ?>
     <div id="login-error" class="alert alert-error" role="alert">
       ⚠ <?= e($error) ?>
