@@ -1,0 +1,290 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 860" width="1400" height="860" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <filter id="shadow" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1B3821" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="1400" height="860" fill="#FAF7F0"/>
+
+  <!-- Header Banner -->
+  <rect x="0" y="0" width="1400" height="74" fill="#1B3821"/>
+  <text x="36" y="34" fill="#FFFFFF" font-size="22" font-weight="bold">Roots &amp; Leaves – Entity-Relationship Diagram (3NF Relational Schema)</text>
+  <text x="36" y="57" fill="#E8F1E4" font-size="13">Unit 09: Web Design &amp; Development (Task 3 – Criterion P5)  •  Engine: MySQL-compatible MariaDB (InnoDB, utf8mb4)  •  Student: M L Umaima (col62825)</text>
+
+  <!-- RELATIONSHIP CONNECTORS (Crow's Foot Notation) -->
+  <!-- 1. users (1) -> (0..N) orders -->
+  <path d="M 380 235 L 510 235" stroke="#2F5D3A" stroke-width="2.5" fill="none"/>
+  <!-- '1' bar near users -->
+  <line x1="395" y1="225" x2="395" y2="245" stroke="#2F5D3A" stroke-width="2.5"/>
+  <line x1="403" y1="225" x2="403" y2="245" stroke="#2F5D3A" stroke-width="2.5"/>
+  <!-- '0..N' crow's foot near orders -->
+  <circle cx="486" cy="235" r="5" fill="#FAF7F0" stroke="#2F5D3A" stroke-width="2.2"/>
+  <line x1="494" y1="235" x2="510" y2="224" stroke="#2F5D3A" stroke-width="2.5"/>
+  <line x1="494" y1="235" x2="510" y2="235" stroke="#2F5D3A" stroke-width="2.5"/>
+  <line x1="494" y1="235" x2="510" y2="246" stroke="#2F5D3A" stroke-width="2.5"/>
+  <rect x="408" y="198" width="76" height="24" rx="4" fill="#E8F1E4" stroke="#2F5D3A"/>
+  <text x="446" y="214" text-anchor="middle" fill="#1B3821" font-size="11" font-weight="bold">places (1:N)</text>
+
+  <!-- 2. orders (1) -> (1..N) order_items -->
+  <path d="M 880 265 L 1010 265" stroke="#2F5D3A" stroke-width="2.5" fill="none"/>
+  <!-- '1' bar near orders -->
+  <line x1="895" y1="255" x2="895" y2="275" stroke="#2F5D3A" stroke-width="2.5"/>
+  <line x1="903" y1="255" x2="903" y2="275" stroke="#2F5D3A" stroke-width="2.5"/>
+  <!-- '1..N' crow's foot near order_items -->
+  <line x1="990" y1="255" x2="990" y2="275" stroke="#2F5D3A" stroke-width="2.5"/>
+  <line x1="994" y1="265" x2="1010" y2="254" stroke="#2F5D3A" stroke-width="2.5"/>
+  <line x1="994" y1="265" x2="1010" y2="265" stroke="#2F5D3A" stroke-width="2.5"/>
+  <line x1="994" y1="265" x2="1010" y2="276" stroke="#2F5D3A" stroke-width="2.5"/>
+  <rect x="907" y="228" width="80" height="24" rx="4" fill="#E8F1E4" stroke="#2F5D3A"/>
+  <text x="947" y="244" text-anchor="middle" fill="#1B3821" font-size="11" font-weight="bold">contains (1:N)</text>
+
+  <!-- 3. categories (1) -> (0..N) products -->
+  <path d="M 380 595 L 510 595" stroke="#2F5D3A" stroke-width="2.5" fill="none"/>
+  <!-- '1' bar near categories -->
+  <line x1="395" y1="585" x2="395" y2="605" stroke="#2F5D3A" stroke-width="2.5"/>
+  <line x1="403" y1="585" x2="403" y2="605" stroke="#2F5D3A" stroke-width="2.5"/>
+  <!-- '0..N' crow's foot near products -->
+  <circle cx="486" cy="595" r="5" fill="#FAF7F0" stroke="#2F5D3A" stroke-width="2.2"/>
+  <line x1="494" y1="595" x2="510" y2="584" stroke="#2F5D3A" stroke-width="2.5"/>
+  <line x1="494" y1="595" x2="510" y2="595" stroke="#2F5D3A" stroke-width="2.5"/>
+  <line x1="494" y1="595" x2="510" y2="606" stroke="#2F5D3A" stroke-width="2.5"/>
+  <rect x="406" y="558" width="80" height="24" rx="4" fill="#E8F1E4" stroke="#2F5D3A"/>
+  <text x="446" y="574" text-anchor="middle" fill="#1B3821" font-size="11" font-weight="bold">classifies (1:N)</text>
+
+  <!-- 4. products (1) -> (0..N) order_items -->
+  <path d="M 880 615 L 1185 615 L 1185 375" stroke="#2F5D3A" stroke-width="2.5" fill="none"/>
+  <!-- '1' bar near products -->
+  <line x1="895" y1="605" x2="895" y2="625" stroke="#2F5D3A" stroke-width="2.5"/>
+  <line x1="903" y1="605" x2="903" y2="625" stroke="#2F5D3A" stroke-width="2.5"/>
+  <!-- '0..N' crow's foot near order_items bottom -->
+  <circle cx="1185" cy="399" r="5" fill="#FAF7F0" stroke="#2F5D3A" stroke-width="2.2"/>
+  <line x1="1185" y1="391" x2="1174" y2="375" stroke="#2F5D3A" stroke-width="2.5"/>
+  <line x1="1185" y1="391" x2="1185" y2="375" stroke="#2F5D3A" stroke-width="2.5"/>
+  <line x1="1185" y1="391" x2="1196" y2="375" stroke="#2F5D3A" stroke-width="2.5"/>
+  <rect x="980" y="588" width="145" height="24" rx="4" fill="#E8F1E4" stroke="#2F5D3A"/>
+  <text x="1052" y="604" text-anchor="middle" fill="#1B3821" font-size="11" font-weight="bold">referenced in (1:N, BR10)</text>
+
+  <!-- ====================================================================== -->
+  <!-- ENTITY 1: users -->
+  <!-- ====================================================================== -->
+  <g filter="url(#shadow)">
+    <rect x="40" y="110" width="340" height="255" rx="8" fill="#FFFFFF" stroke="#2F5D3A" stroke-width="2"/>
+    <rect x="40" y="110" width="340" height="38" rx="8" fill="#2F5D3A"/>
+    <rect x="40" y="136" width="340" height="12" fill="#2F5D3A"/>
+    <text x="56" y="135" fill="#FFFFFF" font-size="15" font-weight="bold">users</text>
+    <text x="364" y="134" text-anchor="end" fill="#F2B134" font-size="11" font-weight="bold">UC01, UC02</text>
+
+    <!-- Columns -->
+    <rect x="52" y="158" width="34" height="18" rx="3" fill="#F2B134"/>
+    <text x="69" y="171" text-anchor="middle" fill="#1B3821" font-size="10" font-weight="bold">PK</text>
+    <text x="96" y="172" fill="#1B3821" font-size="13" font-weight="bold">user_id</text>
+    <text x="366" y="172" text-anchor="end" fill="#55605A" font-size="12">INT UNSIGNED AI</text>
+
+    <line x1="48" y1="183" x2="372" y2="183" stroke="#E2E8F0"/>
+    <text x="96" y="203" fill="#1F2A22" font-size="13">full_name</text>
+    <text x="366" y="203" text-anchor="end" fill="#55605A" font-size="12">VARCHAR(100) NN</text>
+
+    <rect x="52" y="215" width="34" height="18" rx="3" fill="#E8F1E4" stroke="#2F5D3A"/>
+    <text x="69" y="228" text-anchor="middle" fill="#2F5D3A" font-size="10" font-weight="bold">UQ</text>
+    <text x="96" y="229" fill="#1F2A22" font-size="13">email</text>
+    <text x="366" y="229" text-anchor="end" fill="#55605A" font-size="12">VARCHAR(150) NN</text>
+
+    <text x="96" y="255" fill="#1F2A22" font-size="13">phone</text>
+    <text x="366" y="255" text-anchor="end" fill="#55605A" font-size="12">VARCHAR(15) NN</text>
+
+    <text x="96" y="281" fill="#1F2A22" font-size="13">password_hash</text>
+    <text x="366" y="281" text-anchor="end" fill="#55605A" font-size="12">VARCHAR(255) NN</text>
+
+    <text x="96" y="307" fill="#1F2A22" font-size="13">role</text>
+    <text x="366" y="307" text-anchor="end" fill="#55605A" font-size="12">ENUM('customer','admin')</text>
+
+    <text x="96" y="333" fill="#1F2A22" font-size="13">created_at</text>
+    <text x="366" y="333" text-anchor="end" fill="#55605A" font-size="12">DATETIME DEFAULT NOW</text>
+  </g>
+
+  <!-- ====================================================================== -->
+  <!-- ENTITY 2: orders -->
+  <!-- ====================================================================== -->
+  <g filter="url(#shadow)">
+    <rect x="510" y="110" width="370" height="395" rx="8" fill="#FFFFFF" stroke="#2F5D3A" stroke-width="2"/>
+    <rect x="510" y="110" width="370" height="38" rx="8" fill="#2F5D3A"/>
+    <rect x="510" y="136" width="370" height="12" fill="#2F5D3A"/>
+    <text x="526" y="135" fill="#FFFFFF" font-size="15" font-weight="bold">orders</text>
+    <text x="864" y="134" text-anchor="end" fill="#F2B134" font-size="11" font-weight="bold">UC06, UC07, UC10</text>
+
+    <rect x="522" y="158" width="34" height="18" rx="3" fill="#F2B134"/>
+    <text x="539" y="171" text-anchor="middle" fill="#1B3821" font-size="10" font-weight="bold">PK</text>
+    <text x="566" y="172" fill="#1B3821" font-size="13" font-weight="bold">order_id</text>
+    <text x="866" y="172" text-anchor="end" fill="#55605A" font-size="12">INT UNSIGNED AI</text>
+
+    <line x1="518" y1="183" x2="872" y2="183" stroke="#E2E8F0"/>
+    <rect x="522" y="190" width="34" height="18" rx="3" fill="#E8F1E4" stroke="#2F5D3A"/>
+    <text x="539" y="203" text-anchor="middle" fill="#2F5D3A" font-size="10" font-weight="bold">UQ</text>
+    <text x="566" y="204" fill="#1F2A22" font-size="13">order_ref</text>
+    <text x="866" y="204" text-anchor="end" fill="#55605A" font-size="12">VARCHAR(20) NN</text>
+
+    <rect x="522" y="216" width="34" height="18" rx="3" fill="#CFE3F5" stroke="#17406B"/>
+    <text x="539" y="229" text-anchor="middle" fill="#17406B" font-size="10" font-weight="bold">FK</text>
+    <text x="566" y="230" fill="#17406B" font-size="13" font-weight="bold">user_id</text>
+    <text x="866" y="230" text-anchor="end" fill="#55605A" font-size="12">INT UNSIGNED (→ users)</text>
+
+    <text x="566" y="256" fill="#1F2A22" font-size="13">recipient_name</text>
+    <text x="866" y="256" text-anchor="end" fill="#55605A" font-size="12">VARCHAR(100) NN</text>
+
+    <text x="566" y="280" fill="#1F2A22" font-size="13">delivery_phone</text>
+    <text x="866" y="280" text-anchor="end" fill="#55605A" font-size="12">VARCHAR(15) NN</text>
+
+    <text x="566" y="304" fill="#1F2A22" font-size="13">delivery_address</text>
+    <text x="866" y="304" text-anchor="end" fill="#55605A" font-size="12">VARCHAR(255) NN</text>
+
+    <text x="566" y="328" fill="#1F2A22" font-size="13">delivery_city</text>
+    <text x="866" y="328" text-anchor="end" fill="#55605A" font-size="12">VARCHAR(80) NN</text>
+
+    <text x="566" y="352" fill="#1F2A22" font-size="13">delivery_notes</text>
+    <text x="866" y="352" text-anchor="end" fill="#55605A" font-size="12">VARCHAR(255) NULL</text>
+
+    <text x="566" y="376" fill="#1F2A22" font-size="13">payment_method</text>
+    <text x="866" y="376" text-anchor="end" fill="#55605A" font-size="12">VARCHAR(30) 'COD'</text>
+
+    <text x="566" y="400" fill="#1F2A22" font-size="13">subtotal / delivery_fee</text>
+    <text x="866" y="400" text-anchor="end" fill="#55605A" font-size="12">DECIMAL(10,2) NN</text>
+
+    <text x="566" y="424" fill="#1F2A22" font-size="13">grand_total</text>
+    <text x="866" y="424" text-anchor="end" fill="#55605A" font-size="12">DECIMAL(10,2) NN</text>
+
+    <text x="566" y="448" fill="#1F2A22" font-size="13">order_status</text>
+    <text x="866" y="448" text-anchor="end" fill="#55605A" font-size="12">ENUM (5 lifecycle states)</text>
+
+    <text x="566" y="472" fill="#1F2A22" font-size="13">created_at / updated_at</text>
+    <text x="866" y="472" text-anchor="end" fill="#55605A" font-size="12">DATETIME NN</text>
+  </g>
+
+  <!-- ====================================================================== -->
+  <!-- ENTITY 3: order_items (Associative Junction Entity) -->
+  <!-- ====================================================================== -->
+  <g filter="url(#shadow)">
+    <rect x="1010" y="140" width="350" height="235" rx="8" fill="#FFFFFF" stroke="#2F5D3A" stroke-width="2"/>
+    <rect x="1010" y="140" width="350" height="38" rx="8" fill="#2F5D3A"/>
+    <rect x="1010" y="166" width="350" height="12" fill="#2F5D3A"/>
+    <text x="1026" y="165" fill="#FFFFFF" font-size="15" font-weight="bold">order_items</text>
+    <text x="1344" y="164" text-anchor="end" fill="#F2B134" font-size="11" font-weight="bold">UC06, BR10</text>
+
+    <rect x="1022" y="188" width="34" height="18" rx="3" fill="#F2B134"/>
+    <text x="1039" y="201" text-anchor="middle" fill="#1B3821" font-size="10" font-weight="bold">PK</text>
+    <text x="1066" y="202" fill="#1B3821" font-size="13" font-weight="bold">order_item_id</text>
+    <text x="1346" y="202" text-anchor="end" fill="#55605A" font-size="12">INT UNSIGNED AI</text>
+
+    <line x1="1018" y1="213" x2="1352" y2="213" stroke="#E2E8F0"/>
+    <rect x="1022" y="220" width="34" height="18" rx="3" fill="#CFE3F5" stroke="#17406B"/>
+    <text x="1039" y="233" text-anchor="middle" fill="#17406B" font-size="10" font-weight="bold">FK</text>
+    <text x="1066" y="234" fill="#17406B" font-size="13" font-weight="bold">order_id</text>
+    <text x="1346" y="234" text-anchor="end" fill="#55605A" font-size="12">INT UNSIGNED (CASCADE)</text>
+
+    <rect x="1022" y="246" width="34" height="18" rx="3" fill="#CFE3F5" stroke="#17406B"/>
+    <text x="1039" y="259" text-anchor="middle" fill="#17406B" font-size="10" font-weight="bold">FK</text>
+    <text x="1066" y="260" fill="#17406B" font-size="13" font-weight="bold">product_id</text>
+    <text x="1346" y="260" text-anchor="end" fill="#55605A" font-size="12">INT UNSIGNED (RESTRICT)</text>
+
+    <text x="1066" y="288" fill="#1F2A22" font-size="13">unit_price</text>
+    <text x="1346" y="288" text-anchor="end" fill="#55605A" font-size="12">DECIMAL(10,2) NN (snapshot)</text>
+
+    <text x="1066" y="316" fill="#1F2A22" font-size="13">quantity</text>
+    <text x="1346" y="316" text-anchor="end" fill="#55605A" font-size="12">INT UNSIGNED CHECK (&gt;=1)</text>
+
+    <text x="1066" y="344" fill="#1F2A22" font-size="13">line_total</text>
+    <text x="1346" y="344" text-anchor="end" fill="#55605A" font-size="12">DECIMAL(10,2) NN</text>
+  </g>
+
+  <!-- ====================================================================== -->
+  <!-- ENTITY 4: categories -->
+  <!-- ====================================================================== -->
+  <g filter="url(#shadow)">
+    <rect x="40" y="485" width="340" height="210" rx="8" fill="#FFFFFF" stroke="#2F5D3A" stroke-width="2"/>
+    <rect x="40" y="485" width="340" height="38" rx="8" fill="#6B4F35"/>
+    <rect x="40" y="511" width="340" height="12" fill="#6B4F35"/>
+    <text x="56" y="510" fill="#FFFFFF" font-size="15" font-weight="bold">categories</text>
+    <text x="364" y="509" text-anchor="end" fill="#F2B134" font-size="11" font-weight="bold">UC03, UC09, BR11</text>
+
+    <rect x="52" y="533" width="34" height="18" rx="3" fill="#F2B134"/>
+    <text x="69" y="546" text-anchor="middle" fill="#1B3821" font-size="10" font-weight="bold">PK</text>
+    <text x="96" y="547" fill="#1B3821" font-size="13" font-weight="bold">category_id</text>
+    <text x="366" y="547" text-anchor="end" fill="#55605A" font-size="12">INT UNSIGNED AI</text>
+
+    <line x1="48" y1="558" x2="372" y2="558" stroke="#E2E8F0"/>
+    <rect x="52" y="566" width="34" height="18" rx="3" fill="#E8F1E4" stroke="#2F5D3A"/>
+    <text x="69" y="579" text-anchor="middle" fill="#2F5D3A" font-size="10" font-weight="bold">UQ</text>
+    <text x="96" y="580" fill="#1F2A22" font-size="13">category_name</text>
+    <text x="366" y="580" text-anchor="end" fill="#55605A" font-size="12">VARCHAR(80) NN</text>
+
+    <rect x="52" y="594" width="34" height="18" rx="3" fill="#E8F1E4" stroke="#2F5D3A"/>
+    <text x="69" y="607" text-anchor="middle" fill="#2F5D3A" font-size="10" font-weight="bold">UQ</text>
+    <text x="96" y="608" fill="#1F2A22" font-size="13">slug</text>
+    <text x="366" y="608" text-anchor="end" fill="#55605A" font-size="12">VARCHAR(80) NN</text>
+
+    <text x="96" y="636" fill="#1F2A22" font-size="13">description</text>
+    <text x="366" y="636" text-anchor="end" fill="#55605A" font-size="12">VARCHAR(255) NULL</text>
+
+    <text x="96" y="664" fill="#1F2A22" font-size="13">created_at</text>
+    <text x="366" y="664" text-anchor="end" fill="#55605A" font-size="12">DATETIME DEFAULT NOW</text>
+  </g>
+
+  <!-- ====================================================================== -->
+  <!-- ENTITY 5: products -->
+  <!-- ====================================================================== -->
+  <g filter="url(#shadow)">
+    <rect x="510" y="525" width="370" height="310" rx="8" fill="#FFFFFF" stroke="#2F5D3A" stroke-width="2"/>
+    <rect x="510" y="525" width="370" height="38" rx="8" fill="#6B4F35"/>
+    <rect x="510" y="551" width="370" height="12" fill="#6B4F35"/>
+    <text x="526" y="550" fill="#FFFFFF" font-size="15" font-weight="bold">products</text>
+    <text x="864" y="549" text-anchor="end" fill="#F2B134" font-size="11" font-weight="bold">UC03, UC04, UC08</text>
+
+    <rect x="522" y="572" width="34" height="18" rx="3" fill="#F2B134"/>
+    <text x="539" y="585" text-anchor="middle" fill="#1B3821" font-size="10" font-weight="bold">PK</text>
+    <text x="566" y="586" fill="#1B3821" font-size="13" font-weight="bold">product_id</text>
+    <text x="866" y="586" text-anchor="end" fill="#55605A" font-size="12">INT UNSIGNED AI</text>
+
+    <line x1="518" y1="596" x2="872" y2="596" stroke="#E2E8F0"/>
+    <rect x="522" y="603" width="34" height="18" rx="3" fill="#CFE3F5" stroke="#17406B"/>
+    <text x="539" y="616" text-anchor="middle" fill="#17406B" font-size="10" font-weight="bold">FK</text>
+    <text x="566" y="617" fill="#17406B" font-size="13" font-weight="bold">category_id</text>
+    <text x="866" y="617" text-anchor="end" fill="#55605A" font-size="12">INT UNSIGNED (RESTRICT)</text>
+
+    <text x="566" y="642" fill="#1F2A22" font-size="13">product_name</text>
+    <text x="866" y="642" text-anchor="end" fill="#55605A" font-size="12">VARCHAR(120) NN</text>
+
+    <text x="566" y="666" fill="#1F2A22" font-size="13">description / care_guide</text>
+    <text x="866" y="666" text-anchor="end" fill="#55605A" font-size="12">TEXT NULL</text>
+
+    <text x="566" y="690" fill="#1F2A22" font-size="13">price</text>
+    <text x="866" y="690" text-anchor="end" fill="#55605A" font-size="12">DECIMAL(10,2) CHECK (&gt;0)</text>
+
+    <text x="566" y="714" fill="#1F2A22" font-size="13">stock_qty</text>
+    <text x="866" y="714" text-anchor="end" fill="#55605A" font-size="12">INT NN CHECK (&gt;=0)</text>
+
+    <text x="566" y="738" fill="#1F2A22" font-size="13">icon_emoji / image_path</text>
+    <text x="866" y="738" text-anchor="end" fill="#55605A" font-size="12">VARCHAR(16) / VARCHAR(255)</text>
+
+    <text x="566" y="762" fill="#1F2A22" font-size="13">is_active</text>
+    <text x="866" y="762" text-anchor="end" fill="#55605A" font-size="12">TINYINT(1) DEFAULT 1 (BR10)</text>
+
+    <text x="566" y="786" fill="#1F2A22" font-size="13">created_at / updated_at</text>
+    <text x="866" y="786" text-anchor="end" fill="#55605A" font-size="12">DATETIME NN</text>
+  </g>
+
+  <!-- ====================================================================== -->
+  <!-- SAFE PERSISTENCE VIEWS & LEGEND BOX -->
+  <!-- ====================================================================== -->
+  <g filter="url(#shadow)">
+    <rect x="940" y="655" width="420" height="180" rx="8" fill="#E8F1E4" stroke="#2F5D3A" stroke-width="1.5"/>
+    <text x="958" y="682" fill="#1B3821" font-size="14" font-weight="bold">Safe Persistence Views &amp; Referential Integrity Notes</text>
+    <text x="958" y="706" fill="#1F2A22" font-size="12">• VIEW v_users_public: Exposes user accounts without password_hash</text>
+    <text x="958" y="726" fill="#1F2A22" font-size="12">• VIEW v_order_summary: Joins orders + customer + item totals for demos</text>
+    <text x="958" y="746" fill="#1F2A22" font-size="12">• BR10 Guard: fk_order_items_product uses ON DELETE RESTRICT;</text>
+    <text x="970" y="763" fill="#55605A" font-size="11.5">ordered products are deactivated (is_active = 0) instead of deleted.</text>
+    <text x="958" y="783" fill="#1F2A22" font-size="12">• BR11 Guard: fk_products_category uses ON DELETE RESTRICT;</text>
+    <text x="970" y="800" fill="#55605A" font-size="11.5">categories containing products cannot be deleted.</text>
+    <text x="958" y="822" fill="#1B3821" font-size="11.5" font-weight="bold">Legend:   [PK] Primary Key    [FK] Foreign Key    [UQ] Unique    NN = NOT NULL</text>
+  </g>
+</svg>

@@ -1,14 +1,19 @@
-# Keep documentation, design assets, assignment briefs, planning guides, and test evidence LOCAL ONLY (not pushed to GitHub)
-01_Documentation/
-02_Design_Assets/
-07_Testing_and_Evidence/
-06_Database/ER_Diagram.svg
-06_Database/ER_Diagram.png
-*.docx
+# Exclude raw assignment brief, older Unit 07 front sheet, and older report drafts
+Assignment Brief - Unit 09 - Web Design  Development.docx
+Assignment Front Sheet.docx
+01_Documentation/*.docx
+
+# Exclude internal planning guides, draft checklists, and helper folders
 DECISIONS.md
 PROGRESS.md
 START_HERE_STEP_BY_STEP_GUIDE.md
 VIDEO_AND_REPORT_GUIDE.md
+01_Documentation/FINAL_REPORT_MASTER_DRAFT.md
+01_Documentation/Missing_Evidence_and_Marking_Criteria_Checklists.md
+01_Documentation/00_Brief_and_Planning/brief_text_extracted.txt
+02_Design_Assets/Figma_SVG_Import/
+07_Testing_and_Evidence/Deployment_Package/
+LOGO/
 .vscode/
 
 # Temporary Word lock files & OS metadata
