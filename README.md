@@ -32,11 +32,8 @@ roots-and-leaves-ecommerce/
 ├── index.html                             # Redirects GitHub Pages root to 03_Frontend_Prototype/index.html
 ├── README.md                              # Project documentation, criteria index & local XAMPP setup guide
 │
-├── 01_Documentation/                      # Written Markdown Specifications & Task Reports
-│   ├── Task1_Requirements_and_Design/     # P1 Use Cases (UC01–UC10), P3 Figma Guide, M1 Storyboards & Traceability
-│   ├── Task2_Frontend/                    # P4 Frontend Documentation, M2 Video Script, M3 CSS vs. Tailwind Comparison
-│   ├── Task3_Backend_and_D1/              # P5 3NF Data Dictionary, P6 Backend & Install Guide, D1 Tech Justification
-│   └── Task4_Testing_Deployment_D2/       # P7 Test Report & Defect Log, P8 Free-Hosting Workflow, D2 Usability Report
+├── .github/workflows/                     # Automated InfinityFree FTP Deployment Workflow (Task 4 – P8)
+│   └── deploy-infinityfree.yml
 │
 ├── 02_Design_Assets/                      # Task 1 User Experience & Interface Design Evidence (LO1)
 │   ├── Wireframes_Handmade/               # P2 Scanned hand-drawn paper wireframes (Desktop & Mobile)
@@ -66,9 +63,8 @@ roots-and-leaves-ecommerce/
 │   ├── roots_and_leaves.sql               # Local XAMPP MariaDB/MySQL schema, seed data & safe views
 │   └── roots_and_leaves_hosting.sql       # Shared-hosting SQL export (InfinityFree compatible)
 │
-└── 07_Testing_and_Evidence/               # Task 2, 3 & 4 Testing, Video & Usability Evidence (LO2–LO4)
+└── 07_Testing_and_Evidence/               # Task 2, 3 & 4 Testing, Video & Deployment Evidence (LO2–LO4)
     ├── Screenshots/                       # Task2 (P4, M2, M3), Task3 (P6), Task4 (P7 TC01–48/Defects/Retests, P8)
-    ├── Usability_Study/                   # D2 Anonymised Usability Participant Worksheet & Consent Log
     └── Videos/                            # M2 Registration Validation (.mp4) & P6 Functional Demo (.mp4)
 ```
 
@@ -78,19 +74,19 @@ roots-and-leaves-ecommerce/
 
 | LO | Criterion | Deliverable Location in Repository |
 | :---: | :---: | :--- |
-| **LO1** | **P1** | `01_Documentation/Task1_Requirements_and_Design/P1_Use_Case_Specifications.md` |
-| **LO1** | **P2** | `02_Design_Assets/Wireframes_Handmade/` |
+| **LO1** | **P1** | `Roots_and_Leaves_Unit09_Final_Academic_Report_M L Umaima_col62825.docx` (Task 1 – Use Case Specifications UC01–UC10) |
+| **LO1** | **P2** | `02_Design_Assets/Wireframes_Handmade/` & Final Academic Report (Task 1 – P2) |
 | **LO1** | **P3** | `02_Design_Assets/Figma_Exports/` & `FIGMA_LINK.txt` |
-| **LO1** | **M1** | `01_Documentation/Task1_Requirements_and_Design/M1_Storyboards_and_Traceability.md` & `02_Design_Assets/Storyboards/` |
-| **LO2** | **P4** | `03_Frontend_Prototype/` & `01_Documentation/Task2_Frontend/P4_Frontend_Documentation.md` |
+| **LO1** | **M1** | `02_Design_Assets/Storyboards/` & Final Academic Report (Task 1 – M1 Storyboards & Traceability) |
+| **LO2** | **P4** | `03_Frontend_Prototype/` & Final Academic Report (Task 2 – P4) |
 | **LO2** | **M2** | `07_Testing_and_Evidence/Videos/Task2_Registration_Validation.mp4` & `03_Frontend_Prototype/js/register.js` |
-| **LO2** | **M3** | `04_Tailwind_Prototype/` & `01_Documentation/Task2_Frontend/M3_CSS_vs_Tailwind_Comparison.md` |
-| **LO3** | **P5** | `06_Database/ER_Diagram.png`, `06_Database/roots_and_leaves.sql` & `01_Documentation/Task3_Backend_and_D1/P5_Database_Design_and_Data_Dictionary.md` |
+| **LO2** | **M3** | `04_Tailwind_Prototype/` & Final Academic Report (Task 2 – M3 Custom CSS vs. Tailwind Comparison) |
+| **LO3** | **P5** | `06_Database/ER_Diagram.png`, `06_Database/roots_and_leaves.sql` & Final Academic Report (Task 3 – P5) |
 | **LO3** | **P6** | `05_Backend_Application/` & `07_Testing_and_Evidence/Videos/Task3_Functional_Demo.mp4` |
-| **LO3** | **D1** | `01_Documentation/Task3_Backend_and_D1/D1_Technology_Justification_Report.md` |
-| **LO4** | **P7** | `01_Documentation/Task4_Testing_Deployment_D2/P7_Test_Plan_Report_and_Defect_Log.md` & `07_Testing_and_Evidence/Screenshots/Task4/` |
-| **LO4** | **P8** | `01_Documentation/Task4_Testing_Deployment_D2/P8_Free_Hosting_Deployment_Workflow.md` & `05_Backend_Application/includes/config.hosting.example.php` |
-| **LO4** | **D2** | `01_Documentation/Task4_Testing_Deployment_D2/D2_Usability_Testing_and_Critical_Evaluation.md` & `07_Testing_and_Evidence/Usability_Study/` |
+| **LO3** | **D1** | `Roots_and_Leaves_Unit09_Final_Academic_Report_M L Umaima_col62825.docx` (Task 3 – D1 Technology Justification) |
+| **LO4** | **P7** | `07_Testing_and_Evidence/Screenshots/Task4/` & Final Academic Report (Task 4 – P7 Test Report & Defect Log) |
+| **LO4** | **P8** | `.github/workflows/deploy-infinityfree.yml`, `05_Backend_Application/includes/config.hosting.example.php` & Final Academic Report (Task 4 – P8) |
+| **LO4** | **D2** | `Roots_and_Leaves_Unit09_Final_Academic_Report_M L Umaima_col62825.docx` (Task 4 – D2 Usability Evaluation & Appendix A) |
 
 ---
 

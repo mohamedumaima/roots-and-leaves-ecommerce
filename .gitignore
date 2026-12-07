@@ -1,18 +1,24 @@
-# Exclude raw assignment brief, older Unit 07 front sheet, and older report drafts
+# Exclude assignment brief, front sheets, PDF export, and local-only documentation folder
 Assignment Brief - Unit 09 - Web Design  Development.docx
 Assignment Front Sheet.docx
-01_Documentation/*.docx
+Assignment_Front_Sheet_Unit09.docx
+Roots_and_Leaves_Unit09_Final_Academic_Report_*.pdf
+01_Documentation/
+
+# Exclude local submission folder and ZIP archive
+M L UMAIMA - col62825/
+M L UMAIMA - col62825.zip
 
 # Exclude internal planning guides, draft checklists, and helper folders
 DECISIONS.md
 PROGRESS.md
 START_HERE_STEP_BY_STEP_GUIDE.md
 VIDEO_AND_REPORT_GUIDE.md
-01_Documentation/FINAL_REPORT_MASTER_DRAFT.md
-01_Documentation/Missing_Evidence_and_Marking_Criteria_Checklists.md
-01_Documentation/00_Brief_and_Planning/brief_text_extracted.txt
 02_Design_Assets/Figma_SVG_Import/
+02_Design_Assets/Figma_Exports/view_all_mockups.html
+02_Design_Assets/Storyboards/view_all_storyboards.html
 07_Testing_and_Evidence/Deployment_Package/
+07_Testing_and_Evidence/Usability_Study/
 LOGO/
 .vscode/
 
