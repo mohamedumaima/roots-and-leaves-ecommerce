@@ -27,14 +27,12 @@ A responsive, database-driven e-commerce web application for a commercial planti
 
 ```text
 roots-and-leaves-ecommerce/
-├── Roots_and_Leaves_Unit09_Final_Academic_Report_col62825 with code screenhsots.docx
-│                                          # Final Integrated Academic Report (P1–P8, M1–M3, D1–D2 + Front Sheet)
-├── Assignment_Front_Sheet_Unit09.docx     # Official ATHE / BIET Unit 09 Assignment Front Sheet
+├── Roots_and_Leaves_Unit09_Final_Academic_Report_M L Umaima_col62825.docx
+│                                          # Final Integrated Academic Report (Front Sheet + P1–P8, M1–M3, D1–D2)
 ├── index.html                             # Redirects GitHub Pages root to 03_Frontend_Prototype/index.html
 ├── README.md                              # Project documentation, criteria index & local XAMPP setup guide
 │
 ├── 01_Documentation/                      # Written Markdown Specifications & Task Reports
-│   ├── FINAL_COMPLETE_SUBMISSION_REPORT.md
 │   ├── Task1_Requirements_and_Design/     # P1 Use Cases (UC01–UC10), P3 Figma Guide, M1 Storyboards & Traceability
 │   ├── Task2_Frontend/                    # P4 Frontend Documentation, M2 Video Script, M3 CSS vs. Tailwind Comparison
 │   ├── Task3_Backend_and_D1/              # P5 3NF Data Dictionary, P6 Backend & Install Guide, D1 Tech Justification
@@ -85,10 +83,10 @@ roots-and-leaves-ecommerce/
 | **LO1** | **P3** | `02_Design_Assets/Figma_Exports/` & `FIGMA_LINK.txt` |
 | **LO1** | **M1** | `01_Documentation/Task1_Requirements_and_Design/M1_Storyboards_and_Traceability.md` & `02_Design_Assets/Storyboards/` |
 | **LO2** | **P4** | `03_Frontend_Prototype/` & `01_Documentation/Task2_Frontend/P4_Frontend_Documentation.md` |
-| **LO2** | **M2** | `07_Testing_and_Evidence/Videos/Task 2 Registration demonstration video.mp4` & `03_Frontend_Prototype/js/register.js` |
+| **LO2** | **M2** | `07_Testing_and_Evidence/Videos/Task2_Registration_Validation.mp4` & `03_Frontend_Prototype/js/register.js` |
 | **LO2** | **M3** | `04_Tailwind_Prototype/` & `01_Documentation/Task2_Frontend/M3_CSS_vs_Tailwind_Comparison.md` |
 | **LO3** | **P5** | `06_Database/ER_Diagram.png`, `06_Database/roots_and_leaves.sql` & `01_Documentation/Task3_Backend_and_D1/P5_Database_Design_and_Data_Dictionary.md` |
-| **LO3** | **P6** | `05_Backend_Application/` & `07_Testing_and_Evidence/Videos/Task 3 Demonstration video.mp4` |
+| **LO3** | **P6** | `05_Backend_Application/` & `07_Testing_and_Evidence/Videos/Task3_Functional_Demo.mp4` |
 | **LO3** | **D1** | `01_Documentation/Task3_Backend_and_D1/D1_Technology_Justification_Report.md` |
 | **LO4** | **P7** | `01_Documentation/Task4_Testing_Deployment_D2/P7_Test_Plan_Report_and_Defect_Log.md` & `07_Testing_and_Evidence/Screenshots/Task4/` |
 | **LO4** | **P8** | `01_Documentation/Task4_Testing_Deployment_D2/P8_Free_Hosting_Deployment_Workflow.md` & `05_Backend_Application/includes/config.hosting.example.php` |
